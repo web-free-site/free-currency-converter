@@ -111,7 +111,8 @@ function applyLang(lang) {
   const t = LANGS[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
-  document.getElementById('appTitle').textContent     = t.appTitle;
+  const titleEl = document.getElementById('appTitle');
+  if (titleEl && !window.PAGE_PAIR) titleEl.textContent = t.appTitle;
   document.getElementById('appSub').textContent       = t.appSub;
   document.getElementById('liveBadge').textContent    = t.liveBadge;
   document.getElementById('labelApiSource').textContent = t.labelApiSource;
@@ -231,6 +232,47 @@ function updateStatusOk(from) {
   const apiLabel = cache.source || lastSourceLabel;
   const time = cache.timestamp.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
   setStatus('ok', t.statusOk(apiLabel, n), `${t.lastUpdate} ${time}`);
+  renderPairRefTables();
+}
+
+function renderPairRefTables() {
+  const cfg = window.PAGE_PAIR_TABLES;
+  if (!cfg) return;
+  const from = cfg.from;
+  const to = cfg.to;
+  const cache = ratesCache[from];
+  let rate;
+  let sourceLabel = '';
+  let live = false;
+  if (cache && cache.rates[to] !== undefined) {
+    rate = cache.rates[to];
+    sourceLabel = cache.source || lastSourceLabel;
+    live = true;
+  } else if (cfg.buildFallback && typeof cfg.buildFallback.rate === 'number') {
+    rate = cfg.buildFallback.rate;
+    sourceLabel = cfg.buildFallback.source + ' (build snapshot)';
+  } else {
+    const meta = document.getElementById('pairRateMeta');
+    if (meta) meta.textContent = 'Loading live rate…';
+    return;
+  }
+  const inv = rate > 0 ? 1 / rate : 0;
+  document.querySelectorAll('[data-pair-fwd]').forEach((cell) => {
+    const amt = parseFloat(cell.dataset.pairFwd, 10);
+    cell.textContent = fmt(amt * rate) + ' ' + to;
+  });
+  document.querySelectorAll('[data-pair-rev]').forEach((cell) => {
+    const amt = parseFloat(cell.dataset.pairRev, 10);
+    cell.textContent = fmt(amt * inv) + ' ' + from;
+  });
+  const meta = document.getElementById('pairRateMeta');
+  if (meta) {
+    const dateBit = live && cache.timestamp
+      ? ' · Updated ' + cache.timestamp.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+      : cfg.buildFallback?.date ? ' · Snapshot ' + cfg.buildFallback.date : '';
+    meta.textContent =
+      `Mid-market reference: 1 ${from} = ${fmt(rate)} ${to} (${sourceLabel})${dateBit}. Tables use the same rate as the converter above.`;
+  }
 }
 
 function setStatus(type, text, time) {
@@ -362,7 +404,7 @@ buildSelects();
 wireQuickPicks();
 const bootLang = window.PAGE_LANG || detectLang();
 applyLang(bootLang);
-fetchRates(document.getElementById('from').value);
+fetchRates(document.getElementById('from').value).then(() => renderPairRefTables()).catch(() => renderPairRefTables());
 
 document.getElementById('amount').addEventListener('keydown', e => {
   if (e.key === 'Enter') convert();

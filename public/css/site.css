@@ -14,6 +14,7 @@
 .quick-pick{background:var(--surface2);border:1px solid var(--border);color:var(--muted2);border-radius:999px;padding:0.3rem 0.65rem;font-size:0.68rem;cursor:pointer;font-family:var(--dm)}
 .quick-pick:hover{border-color:var(--teal);color:var(--teal)}
 .seo-block{max-width:720px;width:100%;margin:1.25rem auto 0;padding:0 0.5rem 2rem;color:var(--muted2);font-size:0.82rem;line-height:1.55}
+.seo-block h1{font-family:var(--syne);color:var(--text);font-size:1.15rem;margin:0 0 0.85rem;font-weight:700;line-height:1.25}
 .seo-block h2{font-family:var(--syne);color:var(--text);font-size:1rem;margin:1.25rem 0 0.5rem}
 .seo-block h3{font-family:var(--syne);color:var(--text);font-size:0.9rem;margin:1rem 0 0.35rem;font-weight:600}
 .seo-block p{margin:0 0 0.75rem}
@@ -32,6 +33,13 @@
 .legal-page h2{font-family:var(--syne);font-size:1rem;margin:1.25rem 0 0.5rem}
 .pair-links{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem}
 .pair-links a{font-size:0.75rem;color:var(--teal)}
+.pair-rate-meta{font-size:0.78rem;color:var(--muted);margin:0 0 0.75rem}
+.pair-table-wrap{overflow-x:auto;margin:0 0 1rem}
+.pair-table{width:100%;border-collapse:collapse;font-size:0.78rem}
+.pair-table th,.pair-table td{padding:0.35rem 0.5rem;text-align:left;border-bottom:1px solid var(--border)}
+.pair-table th{color:var(--text);font-weight:600}
+.pair-table-val{font-variant-numeric:tabular-nums;color:var(--text)}
+.pair-guide p{margin:0 0 0.75rem}
 body.has-sidebar .card{margin:0 auto}
 #smartlink[hidden]{display:none}
 #smartlink{margin:0.5rem auto;text-align:center;font-size:0.72rem}

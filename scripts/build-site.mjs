@@ -1,17 +1,30 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  AFRICAN,
+  MAJORS,
+  CURRENCY_META,
+  pairH1,
+  pairPageTitle,
+  pairPageDescription,
+  tableAmountsFor,
+  reverseTableAmounts,
+  pairGuide,
+  pairFaq,
+  relatedPairs,
+  pairTablesMarkup,
+  faqJsonLd,
+  breadcrumbJsonLd,
+} from './pair-content.mjs';
 
 const SITE = 'https://free-currency-converter.web-free.site';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
-const AFRICAN = ['RWF', 'CDF', 'XOF', 'XAF', 'KES', 'UGX', 'TZS'];
-const MAJORS = ['USD', 'EUR'];
-const NAMES = {
-  RWF: 'Rwandan Franc', CDF: 'Congolese Franc', XOF: 'West African CFA Franc', XAF: 'Central African CFA Franc',
-  KES: 'Kenyan Shilling', UGX: 'Ugandan Shilling', TZS: 'Tanzanian Shilling', USD: 'US Dollar', EUR: 'Euro',
-};
+const NAMES = Object.fromEntries(
+  Object.entries(CURRENCY_META).map(([k, v]) => [k, v.name]),
+);
 
 const FOCUS = [...AFRICAN, ...MAJORS];
 
@@ -37,8 +50,11 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
-function converterMarkup(lang) {
+function converterMarkup(lang, { pairBrand } = {}) {
   const isFr = lang === 'fr';
+  const brandTitle = pairBrand
+    ? `<p class="brand-heading" id="appTitle">${esc(pairBrand)}</p>`
+    : `<h1 id="appTitle">${isFr ? 'Convertisseur de devises gratuit' : 'Free Currency Converter — Live African &amp; World Exchange Rates'}</h1>`;
   return `
 <div class="topbar">
   <div class="topbar-left">
@@ -64,7 +80,7 @@ function converterMarkup(lang) {
     <div class="brand">
       <div class="brand-icon">💱</div>
       <div class="brand-text">
-        <h1 id="appTitle">${isFr ? 'Convertisseur de devises gratuit' : 'Free Currency Converter — Live African &amp; World Exchange Rates'}</h1>
+        ${brandTitle}
         <span id="appSub">${isFr ? 'Taux live · Sans clé API' : 'Live rates · No API key'}</span>
       </div>
     </div>
@@ -153,6 +169,7 @@ function pageShell({
   pageLang,
   bodyMain,
   footerExtra = '',
+  pairScripts = '',
 }) {
   const jsonBlocks = [jsonLdApp(), ...extraJsonLd];
   const presetScript = preset
@@ -223,6 +240,7 @@ ${jsonBlocks.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}
 <script data-cfasync="false" src="https://bauval.org/14/dc64b82b70180149584005ed6a5f1a9c"></script>
 ${presetScript}
 ${langScript}
+${pairScripts}
 <script src="/js/app.js" defer></script>
 <script src="/js/ads.js" defer></script>
 </body>
@@ -332,29 +350,122 @@ function homeSeo(lang) {
 </section>`;
 }
 
-function pairPage(from, to) {
-  const title = `${from} to ${to} Exchange Rate — Free Currency Converter`;
-  const description = `Convert ${NAMES[from] || from} (${from}) to ${NAMES[to] || to} (${to}) with live exchange rates. Free, no signup, indicative rates for ${from} to ${to}.`;
+const buildRateCache = new Map();
+
+async function fetchRatesForBuild(from) {
+  if (buildRateCache.has(from)) return buildRateCache.get(from);
+  const date = new Date().toISOString().slice(0, 10);
+  try {
+    const r = await fetch(`https://open.er-api.com/v6/latest/${from}`);
+    if (!r.ok) throw new Error(String(r.status));
+    const d = await r.json();
+    const rates = d.rates || {};
+    if (!Object.keys(rates).length) throw new Error('empty');
+    rates[from] = 1;
+    const payload = { rates, source: 'open.er-api.com', date };
+    buildRateCache.set(from, payload);
+    return payload;
+  } catch {
+    try {
+      const fl = from.toLowerCase();
+      let r = await fetch(
+        `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${fl}.json`,
+      );
+      if (!r.ok) {
+        r = await fetch(`https://latest.currency-api.pages.dev/v1/currencies/${fl}.json`);
+      }
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      const raw = d[fl] || {};
+      const rates = {};
+      Object.keys(raw).forEach((k) => {
+        rates[k.toUpperCase()] = raw[k];
+      });
+      rates[from] = 1;
+      const payload = { rates, source: 'Fawaz API', date };
+      buildRateCache.set(from, payload);
+      return payload;
+    } catch {
+      buildRateCache.set(from, null);
+      return null;
+    }
+  }
+}
+
+async function buildFallbackRate(from, to) {
+  const table = await fetchRatesForBuild(from);
+  if (!table?.rates?.[to]) return null;
+  return {
+    rate: table.rates[to],
+    source: table.source,
+    date: table.date,
+  };
+}
+
+function pairFaqHtml(items) {
+  return items
+    .map(
+      ({ q, a }) => `
+  <div class="faq-item">
+    <h3>${esc(q)}</h3>
+    <p>${esc(a)}</p>
+  </div>`,
+    )
+    .join('');
+}
+
+function pairPage(from, to, buildFallback) {
+  const title = pairPageTitle(from, to);
+  const description = pairPageDescription(from, to);
   const url = `${SITE}/${slug(from, to)}/`;
-  const extra = {
+  const h1 = pairH1(from, to);
+  const faqItems = pairFaq(from, to);
+  const related = relatedPairs(from, to, slug, pairs);
+  const relatedLinks = related
+    .map(([f, t]) => `<a href="/${slug(f, t)}/">${f} → ${t}</a>`)
+    .join(' · ');
+  const webPage = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: title,
     description,
     url,
   };
+  const pairTablesConfig = {
+    from,
+    to,
+    baseAmounts: tableAmountsFor(from),
+    quoteAmounts: reverseTableAmounts(from, to),
+    buildFallback: buildFallback || null,
+  };
+  const pairScripts = `<script>window.PAGE_PAIR=true;</script>
+<script>window.PAGE_PAIR_TABLES=${JSON.stringify(pairTablesConfig)};</script>`;
+
   return pageShell({
     title,
     description,
     canonical: url,
-    preset: { from, to, amount: 1000 },
-    bodyMain: converterMarkup('en') + `
-<section class="seo-block">
-  <h2>${from} to ${to} today</h2>
-  <p>Use this page to convert ${NAMES[from]} to ${NAMES[to]} with the same live converter as the homepage. Rates refresh from open.er-api.com when available; Fawaz CDN is used automatically if the primary feed fails. Amounts are indicative — confirm with your bank before sending money.</p>
-  <p>Reverse pair: <a href="/${slug(to, from)}/">${to} to ${from}</a> · <a href="/how-to/">How to use the converter</a></p>
+    preset: { from, to, amount: tableAmountsFor(from)[0] || 1000 },
+    pairScripts,
+    bodyMain:
+      converterMarkup('en', { pairBrand: `${from} → ${to}` }) +
+      `
+<section class="seo-block pair-page-content">
+  <h1>${esc(h1)}</h1>
+  <div class="pair-guide">
+    ${pairGuide(from, to)}
+  </div>
+  ${pairTablesMarkup(from, to, buildFallback)}
+  <h2>Related converters</h2>
+  <p>Reverse pair: <a href="/${slug(to, from)}/">${to} to ${from}</a>. Also see <a href="/">free currency converter homepage</a> for all African pairs, or jump to ${relatedLinks}.</p>
+  <h2>Frequently asked questions</h2>
+  ${pairFaqHtml(faqItems)}
 </section>`,
-    extraJsonLd: [extra],
+    extraJsonLd: [
+      webPage,
+      breadcrumbJsonLd(from, to, SITE, slug),
+      faqJsonLd(faqItems),
+    ],
   });
 }
 
@@ -437,7 +548,8 @@ function legalPage(kind) {
   });
 }
 
-function build() {
+async function build() {
+  const buildLastmod = new Date().toISOString().slice(0, 10);
   writePage('', 'index.html', pageShell({
     title: 'Free Currency Converter — Live RWF, CDF, XOF, KES Rates',
     description: 'Convert 140+ currencies with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and more. Free browser tool—no signup or API key. Indicative rates from open public feeds.',
@@ -457,9 +569,11 @@ function build() {
     bodyMain: converterMarkup('fr') + homeSeo('fr'),
   }));
 
-  for (const [from, to] of pairs()) {
+  const pairList = pairs();
+  for (const [from, to] of pairList) {
     const dir = slug(from, to);
-    writePage(dir, 'index.html', pairPage(from, to));
+    const fallback = await buildFallbackRate(from, to);
+    writePage(dir, 'index.html', pairPage(from, to, fallback));
   }
 
   for (const kind of ['about', 'privacy', 'terms', 'contact', 'faq', 'how-to']) {
@@ -484,8 +598,12 @@ function build() {
     '/how-to-convert-african-currencies-in-your-browser/',
     ...pairs().map(([f, t]) => `/${slug(f, t)}/`),
   ];
+  const pairUrlSet = new Set(pairList.map(([f, t]) => `/${slug(f, t)}/`));
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${SITE}${u}</loc></url>`)
+    .map((u) => {
+      const lastmod = pairUrlSet.has(u) ? `\n    <lastmod>${buildLastmod}</lastmod>` : '';
+      return `  <url><loc>${SITE}${u}</loc>${lastmod}\n  </url>`;
+    })
     .join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), sitemap);
   fs.writeFileSync(
@@ -495,4 +613,7 @@ function build() {
   console.log('Built', urls.length, 'URLs');
 }
 
-build();
+build().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
