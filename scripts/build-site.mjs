@@ -157,11 +157,25 @@ function jsonLdApp() {
   };
 }
 
+function hreflangLinkTags({ canonical, hreflangHome, hreflangEn, hreflangFr }) {
+  if (hreflangHome) {
+    const en = hreflangEn || `${SITE}/`;
+    const fr = hreflangFr || `${SITE}/fr/`;
+    return `<link rel="alternate" hreflang="en" href="${esc(en)}">
+<link rel="alternate" hreflang="fr" href="${esc(fr)}">
+<link rel="alternate" hreflang="x-default" href="${esc(`${SITE}/`)}">`;
+  }
+  const enUrl = hreflangEn || canonical;
+  return `<link rel="alternate" hreflang="en" href="${esc(enUrl)}">
+<link rel="alternate" hreflang="x-default" href="${esc(enUrl)}">`;
+}
+
 function pageShell({
   lang = 'en',
   title,
   description,
   canonical,
+  hreflangHome = false,
   hreflangEn,
   hreflangFr,
   extraJsonLd = [],
@@ -185,9 +199,7 @@ function pageShell({
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="alternate" hreflang="en" href="${esc(hreflangEn || SITE + '/')}">
-<link rel="alternate" hreflang="fr" href="${esc(hreflangFr || SITE + '/fr/')}">
-<link rel="alternate" hreflang="x-default" href="${esc(SITE + '/')}">
+${hreflangLinkTags({ canonical, hreflangHome, hreflangEn, hreflangFr })}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -440,6 +452,10 @@ function pairPage(from, to, buildFallback) {
   };
   const pairScripts = `<script>window.PAGE_PAIR=true;</script>
 <script>window.PAGE_PAIR_TABLES=${JSON.stringify(pairTablesConfig)};</script>`;
+  const rwfTodayNote =
+    from === 'RWF' && to === 'USD'
+      ? `<p>If your search is specifically for <strong>today’s</strong> indicative quote (when it updates, and how it compares to banks or mobile money), see our <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a> page.</p>`
+      : '';
 
   return pageShell({
     title,
@@ -454,6 +470,7 @@ function pairPage(from, to, buildFallback) {
   <h1>${esc(h1)}</h1>
   <div class="pair-guide">
     ${pairGuide(from, to)}
+    ${rwfTodayNote}
   </div>
   ${pairTablesMarkup(from, to, buildFallback)}
   <h2>Related converters</h2>
@@ -466,6 +483,116 @@ function pairPage(from, to, buildFallback) {
       breadcrumbJsonLd(from, to, SITE, slug),
       faqJsonLd(faqItems),
     ],
+  });
+}
+
+const RWF_TODAY_FAQ = [
+  {
+    q: 'What does “RWF to USD exchange rate today” mean on this page?',
+    a: 'It is the indicative mid-market-style cross-rate from public feeds (open.er-api.com by default, with Fawaz fallback) as loaded in your browser right now—not an official National Bank of Rwanda fixing or a bank teller price. The converter and tables show the same number once rates are fetched.',
+  },
+  {
+    q: 'When does the rate shown here update?',
+    a: 'Your browser downloads a fresh currency table when you open the page, change the From currency, pick a different data source, or click the circular refresh button beside Convert. Until then, the session cache holds the last successful download; the status bar shows the source and time.',
+  },
+  {
+    q: 'Why is my bank, bureau, or MTN MoMo rate different from today’s figure?',
+    a: 'Retail providers quote buy and sell prices with spreads, fees, and rounding. Mobile-money cash-in or cash-out in Rwanda may also use agent margins. This page shows a reference mid-market level so you can compare how far a quoted price sits from that benchmark.',
+  },
+  {
+    q: 'Is a “FRW to USD today” search the same as RWF to USD?',
+    a: 'Yes in everyday language. FRW is an older label for the Rwandan franc; the ISO code is RWF. This page presets the converter to RWF → USD so FRW and RWF queries land on the same live pair.',
+  },
+  {
+    q: 'Can I use today’s rate on this page for payroll or invoices?',
+    a: 'Only as a planning estimate. For contracts, tax, or audited accounts, use the exchange rate your bank, employer, or payment platform actually applies on the value date, plus any fees. Treat the live number here as a sanity check before you sign off.',
+  },
+  {
+    q: 'How do I estimate a US dollar amount for a specific RWF salary or transfer?',
+    a: 'Enter the franc amount in the converter with From set to RWF and To to USD, then press Convert. For common sizes, use the quick-reference tables below—they fill from the same rate as the converter after your browser loads data.',
+  },
+];
+
+function rwfTodayBreadcrumbJsonLd() {
+  const pageUrl = `${SITE}/rwf-usd-exchange-rate-today/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'RWF to USD exchange rate today', item: pageUrl },
+    ],
+  };
+}
+
+function rwfUsdExchangeRateTodayPage(buildFallback) {
+  const from = 'RWF';
+  const to = 'USD';
+  const url = `${SITE}/rwf-usd-exchange-rate-today/`;
+  const title = 'RWF to USD Exchange Rate Today — Live Rwanda Franc vs US Dollar';
+  const description =
+    'See today’s indicative Rwanda franc to US dollar rate with a live RWF→USD converter, quick amount tables, and plain guidance on banks, MTN MoMo, and mid-market feeds—free, no signup.';
+  const pairTablesConfig = {
+    from,
+    to,
+    baseAmounts: tableAmountsFor(from),
+    quoteAmounts: reverseTableAmounts(from, to),
+    buildFallback: buildFallback || null,
+  };
+  const pairScripts = `<script>window.PAGE_PAIR=true;</script>
+<script>window.PAGE_PAIR_TABLES=${JSON.stringify(pairTablesConfig)};</script>`;
+  const faqHtml = pairFaqHtml(RWF_TODAY_FAQ);
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url,
+  };
+
+  return pageShell({
+    title,
+    description,
+    canonical: url,
+    preset: { from, to, amount: 10_000 },
+    pairScripts,
+    bodyMain:
+      converterMarkup('en', { pairBrand: `${from} → ${to}` }) +
+      `
+<section class="seo-block pair-page-content">
+  <h1>Rwanda franc to US dollar exchange rate today</h1>
+  <p>People searching for <strong>RWF USD exchange rate today</strong>, <strong>Rwanda franc to US dollar exchange rate today</strong>, or even <strong>FRW to USD today</strong> usually want one thing: a current number they can trust enough to budget a payment, compare a quote, or sense-check mobile money before they commit. This page shows that figure in the converter above—preset to <strong>RWF → USD</strong>—and explains what “today” actually means when the data comes from a free public feed cached in your browser rather than from a bank counter in Kigali.</p>
+
+  <h2>What you are looking at</h2>
+  <p>The Rwandan franc (ISO code <strong>RWF</strong>, often written FRw) is legal tender in Rwanda. The US dollar is the global quote currency many freelancers, NGOs, and importers use when invoices are denominated in USD. The live line in the tool is a <em>mid-market-style reference</em>: one unit of RWF expressed in USD using cross-rates from open.er-api.com when available, with automatic fallback to Fawaz Ahmed’s currency-api if the primary request fails. It is the same machinery as our dedicated <a href="/rwf-to-usd/">RWF to USD</a> pair page, arranged here for “today” intent queries.</p>
+  <p>Nothing on this page is a promise from a licensed dealer. It does not replace a PDF rate sheet from your bank, a negotiated FX desk quote, or the tariff MTN MoMo or Airtel Money shows at cash-out time. It <em>does</em> give you a reproducible benchmark: load the page, note the source and timestamp in the status bar, and compare any retail offer against that level. For a fuller tour of bid/ask spreads and mid-market wording, see <a href="/how-to-read-an-exchange-rate/">how to read an exchange rate</a>.</p>
+
+  <h2>What “today’s rate” means with a browser-based feed</h2>
+  <p>Financial news headlines sometimes speak as if there is a single official “today” price for every currency pair. In practice, free aggregator APIs publish periodic tables derived from market data. When you visit this page, your device requests the latest table your chosen source exposes. That download might align with calendar “today” in your time zone, or it might reflect the provider’s last server update a few hours earlier—always read the <strong>Updated</strong> time beside the green status dot.</p>
+  <p>After a successful fetch, the rate is held in memory for your session so repeat conversions do not hammer the network. It changes when you explicitly refresh (page reload, data-source tab change, From-currency change, or the circular refresh control). If you leave the tab open overnight and come back without refreshing, you may still see yesterday’s cached table until you pull a new one. That behaviour is normal for a lightweight client-side tool without a paid real-time terminal.</p>
+
+  <h2>Why banks, bureaux, and mobile money differ from the live mid-market line</h2>
+  <p>Commercial banks in Rwanda and international correspondents quote <strong>buy</strong> and <strong>sell</strong> prices around a mid level. They earn margin on the spread and may add wire fees, SWIFT charges, or minimum ticket sizes. A forex bureau on a high street can be faster for cash but builds its rent and risk into a wider spread. Neither is “wrong”; they are retail products layered on top of interbank references.</p>
+  <p><strong>MTN MoMo</strong> and <strong>Airtel Money</strong> paths add another layer: agent commissions, tier limits, and sometimes USD wallets quoted differently from franc cash-in. A diaspora sender might see an attractive USD→RWF corridor rate while the recipient’s cash-out in francs embeds a different effective cross-rate. Use the converter here to translate a proposed franc salary or invoice into USD at the mid-market reference, then ask your provider for their all-in franc or dollar figure and measure the gap.</p>
+
+  <h2>Using this page for salaries, invoices, and transfers</h2>
+  <p><strong>Salary estimate.</strong> If a Kigali employer quotes net pay in francs and you report to a USD-denominated lender, enter the monthly franc total in the Amount field, keep RWF→USD selected, and convert. Round mentally for tax withholding you already know applies outside this tool.</p>
+  <p><strong>Invoice in USD, payment in francs.</strong> Start from the invoice’s USD line items, flip the pair mentally with our <a href="/usd-to-rwf/">USD to RWF</a> page if you need the reverse direction, or swap currencies in the widget. Compare the franc total to what your bank expects on the value date.</p>
+  <p><strong>Incoming remittance.</strong> Before you accept a quote from a money transfer operator, refresh rates here and record the mid-market USD equivalent of the franc amount you expect to receive. If the operator’s fee-inclusive rate is more than a few percent away, you have a concrete question to ask before sending.</p>
+
+  <h2>Worked example from the live rate</h2>
+  <p id="pairLiveExample" data-amount="2500000">Loading example using the displayed RWF→USD rate…</p>
+  <p>The sentence above recalculates when your browser loads or refreshes the rate table—it uses the same mid-market factor as the converter, not a hardcoded historical fixing. You can change the amount field to <strong>2,500,000</strong> yourself to mirror the example in the result panel.</p>
+
+  ${pairTablesMarkup(from, to, buildFallback)}
+
+  <h2>Related tools</h2>
+  <p>Stable pair landing pages: <a href="/rwf-to-usd/">RWF to USD</a> and <a href="/usd-to-rwf/">USD to RWF</a>. Educational background: <a href="/how-to-read-an-exchange-rate/">how to read an exchange rate</a>.</p>
+
+  <h2>Frequently asked questions about today’s RWF→USD rate</h2>
+  ${faqHtml}
+</section>`,
+    extraJsonLd: [webPage, rwfTodayBreadcrumbJsonLd(), faqJsonLd(RWF_TODAY_FAQ)],
   });
 }
 
@@ -531,14 +658,9 @@ function legalPage(kind) {
 </ol>
 <p>Rates are indicative — not for official remittances.</p>`,
     },
-    longtail: {
-      title: 'Rwanda Franc to US Dollar Exchange Rate Today',
-      h1: 'RWF to USD exchange rate today (indicative)',
-      body: `<p>This free page highlights the Rwandan franc (RWF) against the US dollar (USD). Use the converter above or visit <a href="/rwf-to-usd/">RWF to USD</a> for a dedicated pair. Data source: open.er-api.com with Fawaz fallback.</p>`,
-    },
   };
   const p = pages[kind];
-  const url = `${SITE}/${kind === 'longtail' ? 'rwf-usd-exchange-rate-today' : kind}/`;
+  const url = `${SITE}/${kind}/`;
   return pageShell({
     title: p.title,
     description: p.title,
@@ -554,6 +676,7 @@ async function build() {
     title: 'Free Currency Converter — Live RWF, CDF, XOF, KES Rates',
     description: 'Convert 140+ currencies with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and more. Free browser tool—no signup or API key. Indicative rates from open public feeds.',
     canonical: `${SITE}/`,
+    hreflangHome: true,
     bodyMain: converterMarkup('en') + homeSeo('en'),
     extraJsonLd: [homeFaqJsonLd()],
   }));
@@ -564,6 +687,7 @@ async function build() {
     title: 'Convertisseur de devises gratuit — RWF, CDF, XOF, KES',
     description: 'Convertisseur gratuit avec taux en direct pour franc rwandais, franc CFA, shilling kenyan, ougandais, tanzanien, USD et EUR. Sans clé API.',
     canonical: `${SITE}/fr/`,
+    hreflangHome: true,
     hreflangEn: `${SITE}/`,
     hreflangFr: `${SITE}/fr/`,
     bodyMain: converterMarkup('fr') + homeSeo('fr'),
@@ -582,7 +706,8 @@ async function build() {
     const html = legalPage(kind);
     writePage(dir, file, html);
   }
-  writePage('rwf-usd-exchange-rate-today', 'index.html', legalPage('longtail'));
+  const rwfTodayFallback = await buildFallbackRate('RWF', 'USD');
+  writePage('rwf-usd-exchange-rate-today', 'index.html', rwfUsdExchangeRateTodayPage(rwfTodayFallback));
 
   const urls = [
     '/',

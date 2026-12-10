@@ -273,6 +273,12 @@ function renderPairRefTables() {
     meta.textContent =
       `Mid-market reference: 1 ${from} = ${fmt(rate)} ${to} (${sourceLabel})${dateBit}. Tables use the same rate as the converter above.`;
   }
+  const liveEx = document.getElementById('pairLiveExample');
+  if (liveEx && rate > 0) {
+    const amt = parseFloat(liveEx.dataset.amount || '2500000', 10);
+    liveEx.textContent =
+      `Worked example at the displayed mid-market rate: ${amt.toLocaleString('en-US')} ${from} ≈ ${fmt(amt * rate)} ${to} (updates when you refresh rates).`;
+  }
 }
 
 function setStatus(type, text, time) {
