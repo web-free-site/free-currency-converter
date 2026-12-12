@@ -147,6 +147,37 @@ export function formatAmountLabel(code, amount) {
   return `${Number(amount).toLocaleString('en-US')} ${code}`;
 }
 
+/** Match client-side fmt() in public/js/app.js for prerendered table cells. */
+export function formatConvertedAmount(n) {
+  const num = Number(n);
+  if (Number.isNaN(num)) return '0';
+  const decimals = num >= 1000 ? 2 : num >= 1 ? 4 : 6;
+  return num.toLocaleString('en-US', { maximumFractionDigits: decimals });
+}
+
+function prerenderedCell(convertedAmount, currencyCode, buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') return '…';
+  return `${formatConvertedAmount(convertedAmount)} ${currencyCode}`;
+}
+
+function pairTableCaptionFwd(from, to, buildFallback) {
+  const f = CURRENCY_META[from];
+  const t = CURRENCY_META[to];
+  if (!buildFallback) {
+    return `Mid-market ${f.name} to ${t.name} references appear here once rates load; your browser then keeps them aligned with the live converter above.`;
+  }
+  return `Figures in this table use the ${buildFallback.source} mid-market snapshot from ${buildFallback.date} for ${f.name} amounts in ${t.name}; your browser replaces them with a live rate when the converter loads.`;
+}
+
+function pairTableCaptionRev(from, to, buildFallback) {
+  const f = CURRENCY_META[from];
+  const t = CURRENCY_META[to];
+  if (!buildFallback) {
+    return `Mid-market ${t.name} to ${f.name} references fill in from the same live feed as the converter once your browser fetches rates.`;
+  }
+  return `These ${t.name} to ${f.name} equivalents use the ${buildFallback.date} ${buildFallback.source} mid-market snapshot and refresh live in your browser with the converter.`;
+}
+
 export function pairGuide(from, to) {
   const f = CURRENCY_META[from];
   const t = CURRENCY_META[to];
@@ -253,17 +284,20 @@ export function relatedPairs(from, to, slugFn, pairsFn) {
 export function pairTablesMarkup(from, to, buildFallback) {
   const fwd = tableAmountsFor(from);
   const rev = reverseTableAmounts(from, to);
+  const rate =
+    buildFallback && typeof buildFallback.rate === 'number' ? buildFallback.rate : null;
+  const inv = rate > 0 ? 1 / rate : null;
   const fwdRows = fwd
-    .map(
-      (amt) =>
-        `<tr><td>${formatAmountLabel(from, amt)}</td><td class="pair-table-val" data-pair-fwd="${amt}">…</td></tr>`,
-    )
+    .map((amt) => {
+      const cell = prerenderedCell(amt * rate, to, buildFallback);
+      return `<tr><td>${formatAmountLabel(from, amt)}</td><td class="pair-table-val" data-pair-fwd="${amt}">${cell}</td></tr>`;
+    })
     .join('');
   const revRows = rev
-    .map(
-      (amt) =>
-        `<tr><td>${formatAmountLabel(to, amt)}</td><td class="pair-table-val" data-pair-rev="${amt}">…</td></tr>`,
-    )
+    .map((amt) => {
+      const cell = prerenderedCell(amt * inv, from, buildFallback);
+      return `<tr><td>${formatAmountLabel(to, amt)}</td><td class="pair-table-val" data-pair-rev="${amt}">${cell}</td></tr>`;
+    })
     .join('');
   const fbNote = buildFallback
     ? `Build-time snapshot: 1 ${from} = ${buildFallback.rate} ${to} (${buildFallback.source}, ${buildFallback.date}).`
@@ -279,13 +313,15 @@ export function pairTablesMarkup(from, to, buildFallback) {
       <tbody>${fwdRows}</tbody>
     </table>
   </div>
+  <p class="pair-rate-meta">${pairTableCaptionFwd(from, to, buildFallback)}</p>
   <h3>${to} → ${from}</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="${to} to ${from} amounts">
       <thead><tr><th>Amount</th><th>≈ ${from}</th></tr></thead>
       <tbody>${revRows}</tbody>
     </table>
-  </div>`;
+  </div>
+  <p class="pair-rate-meta">${pairTableCaptionRev(from, to, buildFallback)}</p>`;
 }
 
 export function faqJsonLd(items) {
