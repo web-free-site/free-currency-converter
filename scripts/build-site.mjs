@@ -16,6 +16,7 @@ import {
   pairTablesMarkup,
   faqJsonLd,
   breadcrumbJsonLd,
+  formatConvertedAmount,
 } from './pair-content.mjs';
 
 const SITE = 'https://free-currency-converter.web-free.site';
@@ -331,7 +332,7 @@ function homeSeoEn() {
 
   <h2>Currencies covered</h2>
   <p>The currency dropdown includes <strong>140+ ISO codes</strong>. African units featured on this site include <strong>RWF</strong> (Rwandan franc), <strong>CDF</strong> (Congolese franc), <strong>XOF</strong> and <strong>XAF</strong> (West and Central African CFA francs), <strong>KES</strong> (Kenyan shilling), <strong>UGX</strong> (Ugandan shilling), and <strong>TZS</strong> (Tanzanian shilling). Majors such as <strong>USD</strong>, <strong>EUR</strong>, <strong>GBP</strong>, <strong>ZAR</strong>, <strong>NGN</strong>, and <strong>GHS</strong> are available as well, so you can chain conversions through any supported base currency the APIs return.</p>
-  <p>Dedicated landing pages preload popular pairs—for example <a href="/usd-to-rwf/">USD to RWF</a>, <a href="/rwf-to-usd/">RWF to USD</a>, <a href="/usd-to-kes/">USD to KES</a>, <a href="/eur-to-xof/">EUR to XOF</a>, and <a href="/cdf-to-usd/">CDF to USD</a>—so you can share a direct link instead of setting dropdowns manually.</p>
+  <p>Dedicated landing pages preload popular pairs—for example <a href="/usd-to-rwf/">USD to RWF</a>, <a href="/rwf-to-usd/">RWF to USD</a>, <a href="/usd-to-kes/">USD to KES</a>, <a href="/eur-to-xof/">EUR to XOF</a>, and <a href="/cdf-to-usd/">CDF to USD</a>—so you can share a direct link instead of setting dropdowns manually. Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a> for reference tables from 1 to 500 million Rwandan francs.</p>
 
   <h2>Where live rates come from and how they refresh</h2>
   <p>The default <strong>auto</strong> mode calls <a href="https://open.er-api.com/">open.er-api.com</a> at <code>/v6/latest/{base}</code> with no API key. If that HTTP request fails or returns an empty table, the script falls back to <a href="https://github.com/fawazahmed0/currency-api">Fawaz Ahmed currency-api</a> on jsDelivr, then on <code>latest.currency-api.pages.dev</code>. Choosing <strong>Fawaz API</strong> uses those CDNs directly; choosing <strong>Frankfurter</strong> loads European Central Bank–style data from <code>api.frankfurter.app</code>.</p>
@@ -456,6 +457,10 @@ function pairPage(from, to, buildFallback) {
     from === 'RWF' && to === 'USD'
       ? `<p>If your search is specifically for <strong>today’s</strong> indicative quote (when it updates, and how it compares to banks or mobile money), see our <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a> page.</p>`
       : '';
+  const millionRwfLink =
+    (from === 'RWF' && to === 'USD') || (from === 'USD' && to === 'RWF')
+      ? `<p>Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a>.</p>`
+      : '';
 
   return pageShell({
     title,
@@ -471,6 +476,7 @@ function pairPage(from, to, buildFallback) {
   <div class="pair-guide">
     ${pairGuide(from, to)}
     ${rwfTodayNote}
+    ${millionRwfLink}
   </div>
   ${pairTablesMarkup(from, to, buildFallback)}
   <h2>Related converters</h2>
@@ -587,12 +593,186 @@ function rwfUsdExchangeRateTodayPage(buildFallback) {
   ${pairTablesMarkup(from, to, buildFallback)}
 
   <h2>Related tools</h2>
-  <p>Stable pair landing pages: <a href="/rwf-to-usd/">RWF to USD</a> and <a href="/usd-to-rwf/">USD to RWF</a>. Educational background: <a href="/how-to-read-an-exchange-rate/">how to read an exchange rate</a>.</p>
+  <p>Stable pair landing pages: <a href="/rwf-to-usd/">RWF to USD</a> and <a href="/usd-to-rwf/">USD to RWF</a>. Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a>. Educational background: <a href="/how-to-read-an-exchange-rate/">how to read an exchange rate</a>.</p>
 
   <h2>Frequently asked questions about today’s RWF→USD rate</h2>
   ${faqHtml}
 </section>`,
     extraJsonLd: [webPage, rwfTodayBreadcrumbJsonLd(), faqJsonLd(RWF_TODAY_FAQ)],
+  });
+}
+
+const MILLION_RWF_TIERS = [1, 2, 5, 6, 10, 20, 25, 50, 100, 200, 500];
+const MILLION_USD_REVERSE = [1_000, 10_000, 100_000, 1_000_000];
+
+const MILLION_RWF_FAQ = [
+  {
+    q: 'How much is 100 million RWF in US dollars?',
+    a: 'At the mid-market reference rate shown in the converter and million-RWF table on this page, divide 100,000,000 francs by the implied RWF-per-USD level—or read the 100 million row directly. Banks and remittance firms may quote a lower net USD amount after spreads and fees.',
+  },
+  {
+    q: 'How much is 6 million Rwandan francs in dollars?',
+    a: 'Six million francs equals 6,000,000 RWF. Use the 6 million row in the table below or type 6000000 in the converter with From set to RWF and To to USD. The figure updates when your browser loads or refreshes the public rate feed.',
+  },
+  {
+    q: 'Is FRW the same as RWF when converting to USD?',
+    a: 'Yes. FRW, Frw, and RWF refer to the same Rwandan franc in everyday speech and on many mobile-money screens. The ISO 4217 code is RWF; searches for “frw to usd” or “rwanda currency to usd” map to the same conversion.',
+  },
+  {
+    q: 'What rate should I expect for a large RWF to USD transfer?',
+    a: 'This page shows a mid-market-style reference from open.er-api.com (with Fawaz fallback). Commercial banks, forex bureaux, and international remittance corridors quote retail buy/sell rates with margins. For multi-million-franc deals, ask for an all-in USD figure and compare it to the mid-market table before you sign.',
+  },
+  {
+    q: 'How do I write one million Rwandan francs?',
+    a: 'One million francs is written 1,000,000 RWF (or 1,000,000 FRW). In tables people often say “1 million RWF” instead of counting every zero. This page labels amounts in millions while the converter accepts the full integer.',
+  },
+  {
+    q: 'Do the million-franc table numbers update automatically?',
+    a: 'Yes. Cells are filled at build time from a rate snapshot, then your browser replaces them with the same live mid-market factor the converter uses when rates load or when you tap refresh.',
+  },
+];
+
+function millionRwfBreadcrumbJsonLd() {
+  const pageUrl = `${SITE}/million-rwf-to-usd/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Million RWF to USD', item: pageUrl },
+    ],
+  };
+}
+
+function millionRwfFwdCell(rwfAmount, buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') return '…';
+  return `${formatConvertedAmount(rwfAmount * buildFallback.rate)} USD`;
+}
+
+function millionRwfRevCell(usdAmount, buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') return '…';
+  const rwf = usdAmount / buildFallback.rate;
+  const millions = rwf / 1_000_000;
+  return `${millions.toLocaleString('en-US', { maximumFractionDigits: 2 })} million RWF`;
+}
+
+function millionRwfTablesMarkup(buildFallback) {
+  const fwdRows = MILLION_RWF_TIERS.map((m) => {
+    const rwf = m * 1_000_000;
+    const label = `${m.toLocaleString('en-US')} million RWF`;
+    return `<tr><td>${label}</td><td class="pair-table-val" data-pair-fwd="${rwf}">${millionRwfFwdCell(rwf, buildFallback)}</td></tr>`;
+  }).join('');
+  const revRows = MILLION_USD_REVERSE.map((usd) => {
+    const label = `${usd.toLocaleString('en-US')} USD`;
+    return `<tr><td>${label}</td><td class="pair-table-val" data-pair-rev="${usd}">${millionRwfRevCell(usd, buildFallback)}</td></tr>`;
+  }).join('');
+  const fbNote = buildFallback
+    ? `Build-time snapshot: 1 RWF = ${buildFallback.rate} USD (${buildFallback.source}, ${buildFallback.date}).`
+    : 'Live rate loading…';
+
+  return `
+  <h2>Millions of RWF to USD — quick reference</h2>
+  <p class="pair-rate-meta" id="pairRateMeta">${fbNote} Tables below update from the same live rate as the converter.</p>
+  <h3>RWF (millions) → USD</h3>
+  <div class="pair-table-wrap">
+    <table class="pair-table" aria-label="Millions of RWF to USD">
+      <thead><tr><th>Rwandan francs</th><th>≈ US dollars</th></tr></thead>
+      <tbody>${fwdRows}</tbody>
+    </table>
+  </div>
+  <p class="pair-rate-meta">US dollar equivalents use the ${buildFallback ? `${buildFallback.date} ${buildFallback.source}` : 'live'} mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
+  <h3>USD → RWF (millions)</h3>
+  <div class="pair-table-wrap">
+    <table class="pair-table" aria-label="US dollars to millions of RWF">
+      <thead><tr><th>US dollars</th><th>≈ Rwandan francs</th></tr></thead>
+      <tbody>${revRows}</tbody>
+    </table>
+  </div>
+  <p class="pair-rate-meta">Reverse rows express franc totals in millions of RWF for easier reading on large-dollar amounts.</p>`;
+}
+
+function millionRwfWorkedExamples(buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') {
+    return '<p>Worked examples appear once the build-time rate snapshot is available.</p>';
+  }
+  const rate = buildFallback.rate;
+  const src = `${buildFallback.source}, ${buildFallback.date}`;
+  const ex6m = 6_000_000 * rate;
+  const ex100m = 100_000_000 * rate;
+  return `<p><strong>6 million RWF example.</strong> Six million francs is 6,000,000 RWF. At the snapshot mid-market rate of <strong>1 RWF = ${rate} USD</strong> (${src}), that is about <strong>${formatConvertedAmount(ex6m)} USD</strong> before any bank spread, wire fee, or mobile-money margin. Your provider’s quote can differ; treat this as a benchmark.</p>
+  <p><strong>100 million RWF example.</strong> One hundred million francs (100,000,000 RWF) converts to roughly <strong>${formatConvertedAmount(ex100m)} USD</strong> at the same snapshot rate. Searches for “100 million rwf to usd” usually want this scale—use the 100 million row in the table or type the full integer in the converter. Rates move over time; refresh before you rely on a figure for a contract or transfer.</p>`;
+}
+
+function millionRwfToUsdPage(buildFallback) {
+  const from = 'RWF';
+  const to = 'USD';
+  const url = `${SITE}/million-rwf-to-usd/`;
+  const title =
+    'Million RWF to USD — Convert 1 to 500 Million Rwandan Francs (FRW) to Dollars';
+  const description =
+    'Convert 1 to 500 million Rwandan francs (RWF/FRW) to US dollars with build-time and live mid-market tables, transfer guidance for large amounts, and an RWF→USD converter—free, no signup.';
+  const pairTablesConfig = {
+    from,
+    to,
+    baseAmounts: MILLION_RWF_TIERS.map((m) => m * 1_000_000),
+    quoteAmounts: MILLION_USD_REVERSE,
+    buildFallback: buildFallback || null,
+    revRwfAsMillions: true,
+  };
+  const pairScripts = `<script>window.PAGE_PAIR=true;</script>
+<script>window.PAGE_PAIR_TABLES=${JSON.stringify(pairTablesConfig)};</script>`;
+  const faqHtml = pairFaqHtml(MILLION_RWF_FAQ);
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url,
+  };
+
+  return pageShell({
+    title,
+    description,
+    canonical: url,
+    preset: { from, to, amount: 6_000_000 },
+    pairScripts,
+    bodyMain:
+      converterMarkup('en', { pairBrand: `${from} → ${to}` }) +
+      `
+<section class="seo-block pair-page-content">
+  <h1>Million RWF to USD: Rwandan francs (FRW) in millions to US dollars</h1>
+  <p>Searches such as <strong>100 million rwf to usd</strong>, <strong>6 million rwandan francs to dollars</strong>, <strong>frw to usd</strong>, <strong>rwandan francs to us dollars</strong>, and <strong>rwanda currency to usd</strong> usually involve large franc totals—project budgets, property deposits, NGO grants, or salary caps expressed in millions rather than thousands. This page translates those million-scale amounts into US dollars using the same mid-market-style feed as the <a href="/rwf-to-usd/">RWF to USD</a> converter above, with reference tables from <strong>1 million through 500 million RWF</strong> and plain guidance on naming, rounding, and retail spreads on big transfers.</p>
+
+  <h2>How to read million-franc amounts</h2>
+  <p>In Rwanda, <strong>1,000,000 RWF equals one million francs</strong>. People write “1 million RWF” in proposals but payment systems often expect the full integer <strong>1000000</strong>. The converter accepts either style: type the complete number, or pick a row from the table and mirror that value in the Amount field. When you see <strong>6 million</strong>, that is <strong>6,000,000 RWF</strong>; <strong>100 million</strong> is <strong>100,000,000 RWF</strong>. Consistency matters on large wires—off-by-one-zero mistakes are costly.</p>
+
+  <h2>RWF, FRW, and Frw — the same currency</h2>
+  <p>The legal tender of Rwanda is the <strong>Rwandan franc</strong>. The ISO 4217 code is <strong>RWF</strong>. Older invoices, SMS receipts, and some diaspora forums still say <strong>FRW</strong> or <strong>Frw</strong>; mobile-money screens may show either label. All of them refer to the same unit when you convert <strong>rwanda currency to usd</strong>. This site standardises on RWF in markup and tables, but the math is identical for FRW queries.</p>
+
+  <h2>Mid-market reference vs bank, mobile money, and remittance rates</h2>
+  <p>The live line in the tool is an indicative <em>mid-market-style</em> cross-rate from <strong>open.er-api.com</strong> when available, with automatic fallback to <strong>Fawaz</strong> currency-api—the same stack documented on our <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a> page. It is not a National Bank of Rwanda fixing, a forex bureau buy price, or an MTN MoMo cash-out quote.</p>
+  <p>For <strong>large transfers</strong>, retail providers widen spreads, add flat wire fees, and may round to the nearest dollar or hundred francs. A remittance quote that looks generous on “today’s rate” can shrink once fees land. Use the tables here as a benchmark, then ask your bank or operator for an <em>all-in</em> USD or RWF total. If the gap is more than a few percent, negotiate or compare corridors before you move six- or seven-figure franc amounts.</p>
+
+  <h2>Rounding and display</h2>
+  <p>Tables round US dollar equivalents to match the converter’s display rules (more decimals for small totals, fewer for very large dollar lines). Cumulative rounding on multi-million-franc rows can differ slightly from multiplying the rate by hand on a spreadsheet—always treat the converter result after a fresh rate fetch as the live check. For legal documents, use the rate your institution stamps on the value date.</p>
+
+  <h2>Worked examples at the build-time snapshot rate</h2>
+  ${millionRwfWorkedExamples(buildFallback)}
+  <p id="pairLiveExample" data-amount="6000000">Loading live example using the displayed RWF→USD rate…</p>
+  <p>The live sentence above follows the same mid-market factor as the converter when your browser refreshes rates. Exchange rates change daily—reload this page or use the circular refresh control beside Convert before you rely on a figure.</p>
+
+  ${millionRwfTablesMarkup(buildFallback)}
+
+  <h2>Use the converter for any franc total</h2>
+  <p>Need an amount that is not a round million? The widget at the top is preset to <strong>RWF → USD</strong>. Enter any integer (for example <strong>3500000</strong> for 3.5 million francs) and press Convert. For smaller day-to-day amounts and the full quick-reference ladder, visit the dedicated <a href="/rwf-to-usd/">RWF to USD</a> pair page or flip direction on <a href="/usd-to-rwf/">USD to RWF</a>.</p>
+
+  <h2>Related pages</h2>
+  <p><a href="/">Free Currency Converter homepage</a> · <a href="/rwf-to-usd/">RWF to USD</a> · <a href="/usd-to-rwf/">USD to RWF</a> · <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a></p>
+
+  <h2>Frequently asked questions</h2>
+  ${faqHtml}
+</section>`,
+    extraJsonLd: [webPage, millionRwfBreadcrumbJsonLd(), faqJsonLd(MILLION_RWF_FAQ)],
   });
 }
 
@@ -708,6 +888,7 @@ async function build() {
   }
   const rwfTodayFallback = await buildFallbackRate('RWF', 'USD');
   writePage('rwf-usd-exchange-rate-today', 'index.html', rwfUsdExchangeRateTodayPage(rwfTodayFallback));
+  writePage('million-rwf-to-usd', 'index.html', millionRwfToUsdPage(rwfTodayFallback));
 
   const urls = [
     '/',
@@ -719,6 +900,7 @@ async function build() {
     '/faq/',
     '/how-to/',
     '/rwf-usd-exchange-rate-today/',
+    '/million-rwf-to-usd/',
     '/how-to-read-an-exchange-rate/',
     '/how-to-convert-african-currencies-in-your-browser/',
     ...pairs().map(([f, t]) => `/${slug(f, t)}/`),

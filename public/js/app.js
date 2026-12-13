@@ -263,7 +263,14 @@ function renderPairRefTables() {
   });
   document.querySelectorAll('[data-pair-rev]').forEach((cell) => {
     const amt = parseFloat(cell.dataset.pairRev, 10);
-    cell.textContent = fmt(amt * inv) + ' ' + from;
+    if (cfg.revRwfAsMillions) {
+      const rwf = amt * inv;
+      const millions = rwf / 1_000_000;
+      cell.textContent =
+        millions.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' million RWF';
+    } else {
+      cell.textContent = fmt(amt * inv) + ' ' + from;
+    }
   });
   const meta = document.getElementById('pairRateMeta');
   if (meta) {
