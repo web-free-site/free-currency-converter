@@ -268,6 +268,11 @@ function renderPairRefTables() {
       const millions = rwf / 1_000_000;
       cell.textContent =
         millions.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' million RWF';
+    } else if (cfg.revXofAsMillions) {
+      const xof = amt * inv;
+      const millions = xof / 1_000_000;
+      cell.textContent =
+        millions.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' million XOF';
     } else {
       cell.textContent = fmt(amt * inv) + ' ' + from;
     }

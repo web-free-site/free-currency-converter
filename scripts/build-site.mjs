@@ -332,7 +332,7 @@ function homeSeoEn() {
 
   <h2>Currencies covered</h2>
   <p>The currency dropdown includes <strong>140+ ISO codes</strong>. African units featured on this site include <strong>RWF</strong> (Rwandan franc), <strong>CDF</strong> (Congolese franc), <strong>XOF</strong> and <strong>XAF</strong> (West and Central African CFA francs), <strong>KES</strong> (Kenyan shilling), <strong>UGX</strong> (Ugandan shilling), and <strong>TZS</strong> (Tanzanian shilling). Majors such as <strong>USD</strong>, <strong>EUR</strong>, <strong>GBP</strong>, <strong>ZAR</strong>, <strong>NGN</strong>, and <strong>GHS</strong> are available as well, so you can chain conversions through any supported base currency the APIs return.</p>
-  <p>Dedicated landing pages preload popular pairs—for example <a href="/usd-to-rwf/">USD to RWF</a>, <a href="/rwf-to-usd/">RWF to USD</a>, <a href="/usd-to-kes/">USD to KES</a>, <a href="/eur-to-xof/">EUR to XOF</a>, and <a href="/cdf-to-usd/">CDF to USD</a>—so you can share a direct link instead of setting dropdowns manually. Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a> for reference tables from 1 to 500 million Rwandan francs.</p>
+  <p>Dedicated landing pages preload popular pairs—for example <a href="/usd-to-rwf/">USD to RWF</a>, <a href="/rwf-to-usd/">RWF to USD</a>, <a href="/usd-to-kes/">USD to KES</a>, <a href="/eur-to-xof/">EUR to XOF</a>, and <a href="/cdf-to-usd/">CDF to USD</a>—so you can share a direct link instead of setting dropdowns manually. Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a> for reference tables from 1 to 500 million Rwandan francs, or <a href="/million-xof-to-usd/">million XOF to USD</a> for West African CFA amounts in the same scale.</p>
 
   <h2>Where live rates come from and how they refresh</h2>
   <p>The default <strong>auto</strong> mode calls <a href="https://open.er-api.com/">open.er-api.com</a> at <code>/v6/latest/{base}</code> with no API key. If that HTTP request fails or returns an empty table, the script falls back to <a href="https://github.com/fawazahmed0/currency-api">Fawaz Ahmed currency-api</a> on jsDelivr, then on <code>latest.currency-api.pages.dev</code>. Choosing <strong>Fawaz API</strong> uses those CDNs directly; choosing <strong>Frankfurter</strong> loads European Central Bank–style data from <code>api.frankfurter.app</code>.</p>
@@ -461,6 +461,10 @@ function pairPage(from, to, buildFallback) {
     (from === 'RWF' && to === 'USD') || (from === 'USD' && to === 'RWF')
       ? `<p>Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a>.</p>`
       : '';
+  const millionXofLink =
+    (from === 'XOF' && to === 'USD') || (from === 'USD' && to === 'XOF')
+      ? `<p>Converting millions of CFA francs? See <a href="/million-xof-to-usd/">million XOF to USD</a>.</p>`
+      : '';
 
   return pageShell({
     title,
@@ -477,6 +481,7 @@ function pairPage(from, to, buildFallback) {
     ${pairGuide(from, to)}
     ${rwfTodayNote}
     ${millionRwfLink}
+    ${millionXofLink}
   </div>
   ${pairTablesMarkup(from, to, buildFallback)}
   <h2>Related converters</h2>
@@ -767,12 +772,227 @@ function millionRwfToUsdPage(buildFallback) {
   <p>Need an amount that is not a round million? The widget at the top is preset to <strong>RWF → USD</strong>. Enter any integer (for example <strong>3500000</strong> for 3.5 million francs) and press Convert. For smaller day-to-day amounts and the full quick-reference ladder, visit the dedicated <a href="/rwf-to-usd/">RWF to USD</a> pair page or flip direction on <a href="/usd-to-rwf/">USD to RWF</a>.</p>
 
   <h2>Related pages</h2>
-  <p><a href="/">Free Currency Converter homepage</a> · <a href="/rwf-to-usd/">RWF to USD</a> · <a href="/usd-to-rwf/">USD to RWF</a> · <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a></p>
+  <p><a href="/">Free Currency Converter homepage</a> · <a href="/rwf-to-usd/">RWF to USD</a> · <a href="/usd-to-rwf/">USD to RWF</a> · <a href="/rwf-usd-exchange-rate-today/">RWF USD exchange rate today</a> · West African CFA at million scale: <a href="/million-xof-to-usd/">million XOF to USD</a></p>
 
   <h2>Frequently asked questions</h2>
   ${faqHtml}
 </section>`,
     extraJsonLd: [webPage, millionRwfBreadcrumbJsonLd(), faqJsonLd(MILLION_RWF_FAQ)],
+  });
+}
+
+const MILLION_XOF_TIERS = [1, 2, 5, 10, 20, 50, 100, 200, 500];
+const SUBMILLION_XOF_AMOUNTS = [100_000, 250_000, 500_000];
+const MILLION_USD_REVERSE_XOF = [1_000, 10_000, 100_000, 1_000_000];
+
+const MILLION_XOF_FAQ = [
+  {
+    q: 'How much is 1 million CFA francs in US dollars?',
+    a: 'One million West African CFA francs equals 1,000,000 XOF. At the mid-market reference rate in the converter and tables on this page, divide by the implied XOF-per-USD level—or read the 1 million row directly. Banks, forex desks, and remittance corridors may quote fewer dollars after spreads and fees.',
+  },
+  {
+    q: 'How much is 5 million XOF in USD?',
+    a: 'Five million francs is 5,000,000 XOF. Use the 5 million row in the table below or type 5000000 in the converter with From set to XOF and To to USD. The figure updates when your browser loads or refreshes the public rate feed.',
+  },
+  {
+    q: 'Is XOF the same as the West African CFA franc (FCFA)?',
+    a: 'Yes. XOF is the ISO 4217 code for the West African CFA franc issued by BCEAO (Banque Centrale des États de l’Afrique de l’Ouest). People say “CFA”, “FCFA”, or “franc CFA” in contracts and on Orange Money or Wave screens—the unit is the same for conversion to USD.',
+  },
+  {
+    q: 'Why does the XOF to USD rate change when the euro moves?',
+    a: 'XOF is pegged to the euro at exactly 655.957 XOF per 1 EUR. There is no separate daily XOF fixing against the dollar: the XOF→USD cross-rate is derived from that euro peg and the live EUR/USD market. When the dollar strengthens against the euro, each XOF buys slightly fewer USD, and vice versa.',
+  },
+  {
+    q: 'Can I spend West African XOF in Central African XAF countries?',
+    a: 'No. XOF (BCEAO, West Africa) and XAF (BEAC, Central Africa) have the same face value per franc—1 XOF equals 1 XAF in theory—but they are separate currencies with different banknotes and clearing systems. For dollar conversion of Central African CFA, use the XAF to USD pair page on this site.',
+  },
+  {
+    q: 'Do the million-XOF table numbers update automatically?',
+    a: 'Yes. Cells are filled at build time from a rate snapshot, then your browser replaces them with the same live mid-market factor the converter uses when rates load or when you tap refresh.',
+  },
+];
+
+function millionXofBreadcrumbJsonLd() {
+  const pageUrl = `${SITE}/million-xof-to-usd/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Million XOF to USD', item: pageUrl },
+    ],
+  };
+}
+
+function millionXofFwdCell(xofAmount, buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') return '…';
+  return `${formatConvertedAmount(xofAmount * buildFallback.rate)} USD`;
+}
+
+function millionXofRevCell(usdAmount, buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') return '…';
+  const xof = usdAmount / buildFallback.rate;
+  const millions = xof / 1_000_000;
+  return `${millions.toLocaleString('en-US', { maximumFractionDigits: 2 })} million XOF`;
+}
+
+function millionXofFwdLabel(xofAmount) {
+  if (xofAmount >= 1_000_000) {
+    const m = xofAmount / 1_000_000;
+    const mLabel =
+      Number.isInteger(m) ? m.toLocaleString('en-US') : String(m);
+    return `${mLabel} million XOF`;
+  }
+  return `${xofAmount.toLocaleString('en-US')} XOF`;
+}
+
+function millionXofTablesMarkup(buildFallback) {
+  const subRows = SUBMILLION_XOF_AMOUNTS.map((xof) => {
+    const label = millionXofFwdLabel(xof);
+    return `<tr><td>${label}</td><td class="pair-table-val" data-pair-fwd="${xof}">${millionXofFwdCell(xof, buildFallback)}</td></tr>`;
+  }).join('');
+  const fwdRows = MILLION_XOF_TIERS.map((m) => {
+    const xof = m * 1_000_000;
+    const label = `${m.toLocaleString('en-US')} million XOF`;
+    return `<tr><td>${label}</td><td class="pair-table-val" data-pair-fwd="${xof}">${millionXofFwdCell(xof, buildFallback)}</td></tr>`;
+  }).join('');
+  const revRows = MILLION_USD_REVERSE_XOF.map((usd) => {
+    const label = `${usd.toLocaleString('en-US')} USD`;
+    return `<tr><td>${label}</td><td class="pair-table-val" data-pair-rev="${usd}">${millionXofRevCell(usd, buildFallback)}</td></tr>`;
+  }).join('');
+  const fbNote = buildFallback
+    ? `Build-time snapshot: 1 XOF = ${buildFallback.rate} USD (${buildFallback.source}, ${buildFallback.date}).`
+    : 'Live rate loading…';
+
+  return `
+  <h2>Millions of XOF to USD — quick reference</h2>
+  <p class="pair-rate-meta" id="pairRateMeta">${fbNote} Tables below update from the same live rate as the converter.</p>
+  <h3>Common sub-million amounts (XOF → USD)</h3>
+  <div class="pair-table-wrap">
+    <table class="pair-table" aria-label="Sub-million XOF to USD">
+      <thead><tr><th>West African CFA francs</th><th>≈ US dollars</th></tr></thead>
+      <tbody>${subRows}</tbody>
+    </table>
+  </div>
+  <h3>XOF (millions) → USD</h3>
+  <div class="pair-table-wrap">
+    <table class="pair-table" aria-label="Millions of XOF to USD">
+      <thead><tr><th>West African CFA francs</th><th>≈ US dollars</th></tr></thead>
+      <tbody>${fwdRows}</tbody>
+    </table>
+  </div>
+  <p class="pair-rate-meta">US dollar equivalents use the ${buildFallback ? `${buildFallback.date} ${buildFallback.source}` : 'live'} mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
+  <h3>USD → XOF (millions)</h3>
+  <div class="pair-table-wrap">
+    <table class="pair-table" aria-label="US dollars to millions of XOF">
+      <thead><tr><th>US dollars</th><th>≈ West African CFA francs</th></tr></thead>
+      <tbody>${revRows}</tbody>
+    </table>
+  </div>
+  <p class="pair-rate-meta">Reverse rows express franc totals in millions of XOF for easier reading on large-dollar amounts.</p>`;
+}
+
+function millionXofWorkedExamples(buildFallback) {
+  if (!buildFallback || typeof buildFallback.rate !== 'number') {
+    return '<p>Worked examples appear once the build-time rate snapshot is available.</p>';
+  }
+  const rate = buildFallback.rate;
+  const src = `${buildFallback.source}, ${buildFallback.date}`;
+  const exCar = 3_500_000 * rate;
+  const exSalary = 250_000 * rate;
+  const exPlot = 50_000_000 * rate;
+  const ex1m = 1_000_000 * rate;
+  const spreadPct = 0.03;
+  const bankUsd = ex1m * (1 - spreadPct);
+  return `<p><strong>3.5 million XOF car example.</strong> A used import listed at <strong>3,500,000 XOF</strong> in Dakar or Abidjan is 3.5 million francs on the sticker. At the snapshot mid-market rate of <strong>1 XOF = ${rate} USD</strong> (${src}), that list price is about <strong>${formatConvertedAmount(exCar)} USD</strong> before registration, customs, or dealer financing fees priced separately in francs.</p>
+  <p><strong>250,000 XOF monthly salary example.</strong> Net pay of <strong>250,000 XOF</strong> per month is a common band for mid-level roles in franc-zone capitals. At the same snapshot rate, one month’s pay converts to roughly <strong>${formatConvertedAmount(exSalary)} USD</strong> at the mid-market reference—useful when you report income to a USD lender or compare with a remote contract quoted in dollars. Multiply by twelve for a crude annual USD equivalent, then adjust for bonuses and taxes your employer handles outside this tool.</p>
+  <p><strong>50 million XOF land plot example.</strong> Peri-urban plots and residential lots are often quoted at <strong>50,000,000 XOF</strong> (50 million) or more. At the snapshot rate, 50 million francs is about <strong>${formatConvertedAmount(exPlot)} USD</strong>. Notary fees, survey costs, and mobile-money limits on a single transaction may apply on top; treat the USD line as a planning figure, not a legal settlement amount.</p>
+  <p><strong>Bank spread illustration on 1 million XOF.</strong> Suppose the mid-market table shows <strong>1,000,000 XOF ≈ ${formatConvertedAmount(ex1m)} USD</strong>. A bank might sell you dollars at a <strong>3%</strong> weaker effective rate plus a flat wire fee. On francs alone, 3% margin would shrink the dollar side to about <strong>${formatConvertedAmount(bankUsd)} USD</strong> before fees—always ask for an all-in quote and compare to the live converter on this page.</p>`;
+}
+
+function millionXofToUsdPage(buildFallback) {
+  const from = 'XOF';
+  const to = 'USD';
+  const url = `${SITE}/million-xof-to-usd/`;
+  const title =
+    'Million XOF to USD — Convert 1 to 500 Million CFA Francs (BCEAO) to Dollars';
+  const description =
+    'Convert 1 to 500 million West African CFA francs (XOF/FCFA, BCEAO) to US dollars with build-time and live mid-market tables, euro-peg context, transfer guidance, and an XOF→USD converter—free, no signup.';
+  const allFwdAmounts = [
+    ...SUBMILLION_XOF_AMOUNTS,
+    ...MILLION_XOF_TIERS.map((m) => m * 1_000_000),
+  ];
+  const pairTablesConfig = {
+    from,
+    to,
+    baseAmounts: allFwdAmounts,
+    quoteAmounts: MILLION_USD_REVERSE_XOF,
+    buildFallback: buildFallback || null,
+    revXofAsMillions: true,
+  };
+  const pairScripts = `<script>window.PAGE_PAIR=true;</script>
+<script>window.PAGE_PAIR_TABLES=${JSON.stringify(pairTablesConfig)};</script>`;
+  const faqHtml = pairFaqHtml(MILLION_XOF_FAQ);
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url,
+  };
+
+  return pageShell({
+    title,
+    description,
+    canonical: url,
+    preset: { from, to, amount: 5_000_000 },
+    pairScripts,
+    bodyMain:
+      converterMarkup('en', { pairBrand: `${from} → ${to}` }) +
+      `
+<section class="seo-block pair-page-content">
+  <h1>Million XOF to USD: West African CFA francs in millions to US dollars</h1>
+  <p>People search <strong>convert xof to dollars</strong>, <strong>1 million cfa to usd</strong>, <strong>million cfa francs to dollars</strong>, and <strong>5 million xof to usd</strong> when salaries, rent, school fees, cars, and land deals in Senegal, Côte d’Ivoire, Mali, Burkina Faso, Benin, Togo, Niger, or Guinea-Bissau are quoted in hundreds of thousands or millions of <strong>francs CFA</strong>. This page turns those large <strong>XOF</strong> totals into <strong>US dollars</strong> using the same mid-market-style feed as the <a href="/xof-to-usd/">XOF to USD</a> converter above, with reference tables from sub-million amounts through <strong>500 million XOF</strong>, context on the euro peg, and plain notes on spreads when you move real money.</p>
+
+  <h2>How to read large CFA amounts in West Africa</h2>
+  <p>In the BCEAO zone, <strong>1,000,000 XOF is one million francs</strong>. Colloquially you hear “<strong>un million</strong>”, “<strong>1 M FCFA</strong>”, or “<strong>1 million CFA</strong>”. French-language invoices may space digits as <strong>1 000 000</strong> (thin spaces between groups of three). Payment APIs and bank wires usually want the plain integer <strong>1000000</strong> without spaces. The converter at the top accepts any integer; the tables label rows in “million XOF” for readability while storing the full franc count in the markup.</p>
+  <p>When a broker quotes <strong>50 million</strong> for a plot in the Dakar banlieue or Abidjan suburbs, that means <strong>50,000,000 XOF</strong>, not fifty thousand. Off-by-one-zero errors are expensive on property and vehicle imports—cross-check the written figure against the numeric field before you sign.</p>
+
+  <h2>XOF, CFA, and FCFA — the same West African franc</h2>
+  <p>The ISO code for the West African CFA franc is <strong>XOF</strong>. It circulates in the eight member states of the West African Economic and Monetary Union under the supervision of <strong>BCEAO</strong>. Daily speech uses <strong>CFA</strong> or <strong>FCFA</strong> interchangeably with XOF on <strong>Orange Money</strong>, <strong>Wave</strong>, <strong>MTN MoMo</strong> where available, and at forex bureaus. This site uses XOF in tables and metadata, but queries like “cfa to dollars” or “convert xof to dollars” refer to the same unit.</p>
+
+  <h2>Why XOF→USD follows the euro (655.957 peg)</h2>
+  <p>West African CFA francs are <strong>pegged to the euro</strong> at a fixed rate of <strong>655.957 XOF = 1 EUR</strong>. That peg is not a market quote—it is the anchor of the currency board arrangement. There is no independent daily “XOF fixing” against the US dollar in the same way as a free-floating naira or rand.</p>
+  <p>To think in dollars, combine the peg with the live <strong>EUR/USD</strong> rate your data feed provides. If the euro buys <strong>U</strong> US dollars on the market, then one US dollar is worth about <strong>655.957 ÷ U</strong> francs, and one franc is worth about <strong>U ÷ 655.957</strong> dollars before spreads. When the dollar strengthens against the euro, each XOF converts to slightly fewer USD; when the dollar weakens, franc totals map to more dollars even though the franc–euro rate never moves.</p>
+  <p>Our converter and tables show the implied <strong>XOF/USD cross</strong> from public APIs (<strong>open.er-api.com</strong> with <strong>Fawaz</strong> fallback)—the same stack as on <a href="/xof-to-usd/">XOF to USD</a>. For euro-side budgeting, open <a href="/xof-to-eur/">XOF to EUR</a> where the peg should appear as a stable reference near 655.957 francs per euro aside from rounding.</p>
+
+  <h2>XOF (West Africa) versus XAF (Central Africa)</h2>
+  <p><strong>XAF</strong> is the Central African CFA franc under <strong>BEAC</strong> (Cameroon, Gabon, Chad, Congo, CAR, Equatorial Guinea). Parity is <strong>1 XOF = 1 XAF</strong> in value, but the currencies are <strong>not interchangeable</strong>: different banknote series, different central banks, and different clearing when you cross regions. A contract in Yaoundé is in XAF; a salary in Lomé is in XOF. For Central African francs to dollars, use <a href="/xaf-to-usd/">XAF to USD</a>. For importing goods priced in Dakar versus Douala, pick the code that matches the invoice.</p>
+
+  <h2>Mid-market reference versus banks, bureaux, and mobile money</h2>
+  <p>The live line on this page is an indicative <em>mid-market-style</em> cross-rate, not a BCEAO auction, not a street <em>change</em> buy price, and not an international remittance “receive” rate after hidden margin. Commercial banks in the UEMOA zone quote retail <strong>buy</strong> and <strong>sell</strong> USD with spreads that widen on large tickets. Forex bureaus near markets may be faster for cash but embed rent and inventory risk. <strong>Wave</strong>, <strong>Orange Money</strong>, and partner banks may cap single transfers or price USD liquidity differently from franc cash-in.</p>
+  <p>For <strong>multi-million-franc</strong> deals—vehicle imports, supplier prepayments, school fee bundles—ask for an <em>all-in</em> dollar or franc total on the value date. If the gap versus the table exceeds a few percent, negotiate or compare corridors (SWIFT, regional bank partners, diaspora remittance brands) before you commit. The worked spread illustration below shows how a modest percentage margin changes the dollar side on one million francs.</p>
+
+  <h2>Worked examples at the build-time snapshot rate</h2>
+  ${millionXofWorkedExamples(buildFallback)}
+  <p id="pairLiveExample" data-amount="5000000">Loading live example using the displayed XOF→USD rate…</p>
+  <p>The live sentence above follows the same mid-market factor as the converter when your browser refreshes rates. Exchange rates change with EUR/USD—reload this page or use the circular refresh control beside Convert before you rely on a figure for a contract or transfer.</p>
+
+  ${millionXofTablesMarkup(buildFallback)}
+
+  <h2>Use the converter for any franc total</h2>
+  <p>Need an amount that is not a round million? The widget is preset to <strong>XOF → USD</strong> with <strong>5,000,000</strong> as a starting value—you can replace it with <strong>3500000</strong>, <strong>750000</strong>, or any integer. For smaller ladders and everyday amounts, visit <a href="/xof-to-usd/">XOF to USD</a> or flip direction on <a href="/usd-to-xof/">USD to XOF</a>. The <a href="/">homepage converter</a> supports every supported ISO code in one place.</p>
+
+  <h2>Countries where these million-scale quotes matter</h2>
+  <p>Large franc integers appear constantly in <strong>Senegal</strong> (FCFA in Dakar and Saint-Louis), <strong>Côte d’Ivoire</strong> (Abidjan business and cocoa sector payments), <strong>Mali</strong> and <strong>Burkina Faso</strong> (rent and trade in Bamako and Ouagadougou), <strong>Benin</strong> and <strong>Togo</strong> (Cotonou and Lomé corridors), <strong>Niger</strong>, and <strong>Guinea-Bissau</strong>. Diaspora senders often think in USD while families budget in francs—this page bridges that gap at million scale without replacing your bank’s stamped rate on wire day.</p>
+
+  <h2>Related pages</h2>
+  <p><a href="/">Free Currency Converter homepage</a> · <a href="/xof-to-usd/">XOF to USD</a> · <a href="/usd-to-xof/">USD to XOF</a> · <a href="/xof-to-eur/">XOF to EUR</a> · <a href="/xaf-to-usd/">XAF to USD</a></p>
+
+  <h2>Frequently asked questions</h2>
+  ${faqHtml}
+</section>`,
+    extraJsonLd: [webPage, millionXofBreadcrumbJsonLd(), faqJsonLd(MILLION_XOF_FAQ)],
   });
 }
 
@@ -887,8 +1107,10 @@ async function build() {
     writePage(dir, file, html);
   }
   const rwfTodayFallback = await buildFallbackRate('RWF', 'USD');
+  const xofTodayFallback = await buildFallbackRate('XOF', 'USD');
   writePage('rwf-usd-exchange-rate-today', 'index.html', rwfUsdExchangeRateTodayPage(rwfTodayFallback));
   writePage('million-rwf-to-usd', 'index.html', millionRwfToUsdPage(rwfTodayFallback));
+  writePage('million-xof-to-usd', 'index.html', millionXofToUsdPage(xofTodayFallback));
 
   const urls = [
     '/',
@@ -901,6 +1123,7 @@ async function build() {
     '/how-to/',
     '/rwf-usd-exchange-rate-today/',
     '/million-rwf-to-usd/',
+    '/million-xof-to-usd/',
     '/how-to-read-an-exchange-rate/',
     '/how-to-convert-african-currencies-in-your-browser/',
     ...pairs().map(([f, t]) => `/${slug(f, t)}/`),
