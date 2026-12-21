@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-site.mjs && node scripts/inject-hub-legal.mjs",
+    "generate:logo": "node scripts/generate-logo-assets.mjs",
     "test:rates": "node scripts/test-rates.mjs"
   }
 }

@@ -18,7 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png","image":"https://free-currency-converter.web-free.site/logo-512.png","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"RWF to USD Exchange Rate Today — Live Rwanda Franc vs US Dollar","description":"See today’s indicative Rwanda franc to US dollar rate with a live RWF→USD converter, quick amount tables, and plain guidance on banks, MTN MoMo, and mid-market feeds—free, no signup.","url":"https://free-currency-converter.web-free.site/rwf-usd-exchange-rate-today/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://free-currency-converter.web-free.site/"},{"@type":"ListItem","position":2,"name":"RWF to USD exchange rate today","item":"https://free-currency-converter.web-free.site/rwf-usd-exchange-rate-today/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does “RWF to USD exchange rate today” mean on this page?","acceptedAnswer":{"@type":"Answer","text":"It is the indicative mid-market-style cross-rate from public feeds (open.er-api.com by default, with Fawaz fallback) as loaded in your browser right now—not an official National Bank of Rwanda fixing or a bank teller price. The converter and tables show the same number once rates are fetched."}},{"@type":"Question","name":"When does the rate shown here update?","acceptedAnswer":{"@type":"Answer","text":"Your browser downloads a fresh currency table when you open the page, change the From currency, pick a different data source, or click the circular refresh button beside Convert. Until then, the session cache holds the last successful download; the status bar shows the source and time."}},{"@type":"Question","name":"Why is my bank, bureau, or MTN MoMo rate different from today’s figure?","acceptedAnswer":{"@type":"Answer","text":"Retail providers quote buy and sell prices with spreads, fees, and rounding. Mobile-money cash-in or cash-out in Rwanda may also use agent margins. This page shows a reference mid-market level so you can compare how far a quoted price sits from that benchmark."}},{"@type":"Question","name":"Is a “FRW to USD today” search the same as RWF to USD?","acceptedAnswer":{"@type":"Answer","text":"Yes in everyday language. FRW is an older label for the Rwandan franc; the ISO code is RWF. This page presets the converter to RWF → USD so FRW and RWF queries land on the same live pair."}},{"@type":"Question","name":"Can I use today’s rate on this page for payroll or invoices?","acceptedAnswer":{"@type":"Answer","text":"Only as a planning estimate. For contracts, tax, or audited accounts, use the exchange rate your bank, employer, or payment platform actually applies on the value date, plus any fees. Treat the live number here as a sanity check before you sign off."}},{"@type":"Question","name":"How do I estimate a US dollar amount for a specific RWF salary or transfer?","acceptedAnswer":{"@type":"Answer","text":"Enter the franc amount in the converter with From set to RWF and To to USD, then press Convert. For common sizes, use the quick-reference tables below—they fill from the same rate as the converter after your browser loads data."}}]}</script>
@@ -33,7 +39,7 @@
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="/">Free Currency Converter</a>
+    <a class="site-title" href="/"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/fr/">Français</a>
       <a href="/how-to/">How-to</a>
@@ -69,7 +75,7 @@
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         <p class="brand-heading" id="appTitle">RWF → USD</p>
         <span id="appSub">Live rates · No API key</span>
@@ -160,7 +166,7 @@
 
   
   <h2>Quick reference: RWF to USD</h2>
-  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 RWF = 0.000676 USD (open.er-api.com, 2026-12-14). Tables below update from the same live rate as the converter.</p>
+  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 RWF = 0.000676 USD (open.er-api.com, 2026-12-21). Tables below update from the same live rate as the converter.</p>
   <h3>RWF → USD</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="RWF to USD amounts">
@@ -168,7 +174,7 @@
       <tbody><tr><td>1,000 RWF</td><td class="pair-table-val" data-pair-fwd="1000">0.676 USD</td></tr><tr><td>5,000 RWF</td><td class="pair-table-val" data-pair-fwd="5000">3.38 USD</td></tr><tr><td>10,000 RWF</td><td class="pair-table-val" data-pair-fwd="10000">6.76 USD</td></tr><tr><td>50,000 RWF</td><td class="pair-table-val" data-pair-fwd="50000">33.8 USD</td></tr><tr><td>100,000 RWF</td><td class="pair-table-val" data-pair-fwd="100000">67.6 USD</td></tr><tr><td>500,000 RWF</td><td class="pair-table-val" data-pair-fwd="500000">338 USD</td></tr><tr><td>1,000,000 RWF</td><td class="pair-table-val" data-pair-fwd="1000000">676 USD</td></tr><tr><td>6,000,000 RWF</td><td class="pair-table-val" data-pair-fwd="6000000">4,056 USD</td></tr><tr><td>10,000,000 RWF</td><td class="pair-table-val" data-pair-fwd="10000000">6,760 USD</td></tr><tr><td>100,000,000 RWF</td><td class="pair-table-val" data-pair-fwd="100000000">67,600 USD</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">Figures in this table use the open.er-api.com mid-market snapshot from 2026-12-14 for Rwandan Franc amounts in US Dollar; your browser replaces them with a live rate when the converter loads.</p>
+  <p class="pair-rate-meta">Figures in this table use the open.er-api.com mid-market snapshot from 2026-12-21 for Rwandan Franc amounts in US Dollar; your browser replaces them with a live rate when the converter loads.</p>
   <h3>USD → RWF</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="USD to RWF amounts">
@@ -176,7 +182,7 @@
       <tbody><tr><td>1 USD</td><td class="pair-table-val" data-pair-rev="1">1,479.29 RWF</td></tr><tr><td>10 USD</td><td class="pair-table-val" data-pair-rev="10">14,792.9 RWF</td></tr><tr><td>100 USD</td><td class="pair-table-val" data-pair-rev="100">147,928.99 RWF</td></tr><tr><td>1,000 USD</td><td class="pair-table-val" data-pair-rev="1000">1,479,289.94 RWF</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">These US Dollar to Rwandan Franc equivalents use the 2026-12-14 open.er-api.com mid-market snapshot and refresh live in your browser with the converter.</p>
+  <p class="pair-rate-meta">These US Dollar to Rwandan Franc equivalents use the 2026-12-21 open.er-api.com mid-market snapshot and refresh live in your browser with the converter.</p>
 
   <h2>Related tools</h2>
   <p>Stable pair landing pages: <a href="/rwf-to-usd/">RWF to USD</a> and <a href="/usd-to-rwf/">USD to RWF</a>. Converting millions of francs? See <a href="/million-rwf-to-usd/">million RWF to USD</a>. Educational background: <a href="/how-to-read-an-exchange-rate/">how to read an exchange rate</a>.</p>
@@ -227,7 +233,7 @@
 <script>window.PAGE_PRESET={"from":"RWF","to":"USD","amount":10000};</script>
 
 <script>window.PAGE_PAIR=true;</script>
-<script>window.PAGE_PAIR_TABLES={"from":"RWF","to":"USD","baseAmounts":[1000,5000,10000,50000,100000,500000,1000000,6000000,10000000,100000000],"quoteAmounts":[1,10,100,1000],"buildFallback":{"rate":0.000676,"source":"open.er-api.com","date":"2026-12-14"}};</script>
+<script>window.PAGE_PAIR_TABLES={"from":"RWF","to":"USD","baseAmounts":[1000,5000,10000,50000,100000,500000,1000000,6000000,10000000,100000000],"quoteAmounts":[1,10,100,1000],"buildFallback":{"rate":0.000676,"source":"open.er-api.com","date":"2026-12-21"}};</script>
 <script src="/js/app.js" defer></script>
 <script src="/js/ads.js" defer></script>
 <aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">

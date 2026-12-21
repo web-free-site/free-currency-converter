@@ -18,7 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png","image":"https://free-currency-converter.web-free.site/logo-512.png","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"KES to EUR — Kenyan Shilling to Euro","description":"Convert Kenyan Shilling (Kenya shilling) (KES) to Euro (EUR) with a live mid-market reference rate, quick amount tables, and transfer tips. Free, no signup.","url":"https://free-currency-converter.web-free.site/kes-to-eur/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://free-currency-converter.web-free.site/"},{"@type":"ListItem","position":2,"name":"KES to EUR","item":"https://free-currency-converter.web-free.site/kes-to-eur/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the mid-market KES to EUR rate?","acceptedAnswer":{"@type":"Answer","text":"The converter and tables on this page show the mid-market reference rate from your selected public feed—multiply any KES amount by that rate to estimate EUR. Refresh the page or tap the circular refresh control beside Convert to pull a new table."}},{"@type":"Question","name":"Do banks and mobile money use the same KES to EUR rate?","acceptedAnswer":{"@type":"Answer","text":"Usually no. This tool shows a mid-market-style reference. Central Bank of Kenya and commercial banks publish retail rates with spreads; mobile-money agents and remittance partners add their own margins. Treat these numbers as a benchmark before you agree to a transfer."}},{"@type":"Question","name":"Is Kenya shilling the same as KES?","acceptedAnswer":{"@type":"Answer","text":"In everyday language people search for “Kenya shilling” when they mean the Kenyan Shilling. The official ISO code is KES; always confirm the code on your transfer receipt."}},{"@type":"Question","name":"How do I convert Kenyan Shilling to Euro?","acceptedAnswer":{"@type":"Answer","text":"Use the converter at the top: enter your amount, choose KES as From and EUR as To, and press Convert. For preset amounts, scroll to the quick-reference tables, which fill automatically from the same live rate."}}]}</script>
@@ -33,7 +39,7 @@
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="/">Free Currency Converter</a>
+    <a class="site-title" href="/"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/fr/">Français</a>
       <a href="/how-to/">How-to</a>
@@ -69,7 +75,7 @@
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         <p class="brand-heading" id="appTitle">KES → EUR</p>
         <span id="appSub">Live rates · No API key</span>
@@ -147,23 +153,23 @@
   </div>
   
   <h2>Quick reference: KES to EUR</h2>
-  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 KES = 0.007103 EUR (open.er-api.com, 2026-12-14). Tables below update from the same live rate as the converter.</p>
+  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 KES = 0.007162 EUR (open.er-api.com, 2026-12-21). Tables below update from the same live rate as the converter.</p>
   <h3>KES → EUR</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="KES to EUR amounts">
       <thead><tr><th>Amount</th><th>≈ EUR</th></tr></thead>
-      <tbody><tr><td>100 KES</td><td class="pair-table-val" data-pair-fwd="100">0.7103 EUR</td></tr><tr><td>500 KES</td><td class="pair-table-val" data-pair-fwd="500">3.5515 EUR</td></tr><tr><td>1,000 KES</td><td class="pair-table-val" data-pair-fwd="1000">7.103 EUR</td></tr><tr><td>5,000 KES</td><td class="pair-table-val" data-pair-fwd="5000">35.515 EUR</td></tr><tr><td>10,000 KES</td><td class="pair-table-val" data-pair-fwd="10000">71.03 EUR</td></tr><tr><td>50,000 KES</td><td class="pair-table-val" data-pair-fwd="50000">355.15 EUR</td></tr><tr><td>100,000 KES</td><td class="pair-table-val" data-pair-fwd="100000">710.3 EUR</td></tr><tr><td>500,000 KES</td><td class="pair-table-val" data-pair-fwd="500000">3,551.5 EUR</td></tr><tr><td>1,000,000 KES</td><td class="pair-table-val" data-pair-fwd="1000000">7,103 EUR</td></tr></tbody>
+      <tbody><tr><td>100 KES</td><td class="pair-table-val" data-pair-fwd="100">0.7162 EUR</td></tr><tr><td>500 KES</td><td class="pair-table-val" data-pair-fwd="500">3.581 EUR</td></tr><tr><td>1,000 KES</td><td class="pair-table-val" data-pair-fwd="1000">7.162 EUR</td></tr><tr><td>5,000 KES</td><td class="pair-table-val" data-pair-fwd="5000">35.81 EUR</td></tr><tr><td>10,000 KES</td><td class="pair-table-val" data-pair-fwd="10000">71.62 EUR</td></tr><tr><td>50,000 KES</td><td class="pair-table-val" data-pair-fwd="50000">358.1 EUR</td></tr><tr><td>100,000 KES</td><td class="pair-table-val" data-pair-fwd="100000">716.2 EUR</td></tr><tr><td>500,000 KES</td><td class="pair-table-val" data-pair-fwd="500000">3,581 EUR</td></tr><tr><td>1,000,000 KES</td><td class="pair-table-val" data-pair-fwd="1000000">7,162 EUR</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">Figures in this table use the open.er-api.com mid-market snapshot from 2026-12-14 for Kenyan Shilling amounts in Euro; your browser replaces them with a live rate when the converter loads.</p>
+  <p class="pair-rate-meta">Figures in this table use the open.er-api.com mid-market snapshot from 2026-12-21 for Kenyan Shilling amounts in Euro; your browser replaces them with a live rate when the converter loads.</p>
   <h3>EUR → KES</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="EUR to KES amounts">
       <thead><tr><th>Amount</th><th>≈ KES</th></tr></thead>
-      <tbody><tr><td>1 EUR</td><td class="pair-table-val" data-pair-rev="1">140.7856 KES</td></tr><tr><td>10 EUR</td><td class="pair-table-val" data-pair-rev="10">1,407.86 KES</td></tr><tr><td>100 EUR</td><td class="pair-table-val" data-pair-rev="100">14,078.56 KES</td></tr><tr><td>1,000 EUR</td><td class="pair-table-val" data-pair-rev="1000">140,785.58 KES</td></tr></tbody>
+      <tbody><tr><td>1 EUR</td><td class="pair-table-val" data-pair-rev="1">139.6258 KES</td></tr><tr><td>10 EUR</td><td class="pair-table-val" data-pair-rev="10">1,396.26 KES</td></tr><tr><td>100 EUR</td><td class="pair-table-val" data-pair-rev="100">13,962.58 KES</td></tr><tr><td>1,000 EUR</td><td class="pair-table-val" data-pair-rev="1000">139,625.8 KES</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">These Euro to Kenyan Shilling equivalents use the 2026-12-14 open.er-api.com mid-market snapshot and refresh live in your browser with the converter.</p>
+  <p class="pair-rate-meta">These Euro to Kenyan Shilling equivalents use the 2026-12-21 open.er-api.com mid-market snapshot and refresh live in your browser with the converter.</p>
   <h2>Related converters</h2>
   <p>Reverse pair: <a href="/eur-to-kes/">EUR to KES</a>. Also see <a href="/">free currency converter homepage</a> for all African pairs, or jump to <a href="/eur-to-kes/">EUR → KES</a> · <a href="/kes-to-usd/">KES → USD</a> · <a href="/rwf-to-eur/">RWF → EUR</a> · <a href="/cdf-to-eur/">CDF → EUR</a> · <a href="/xof-to-eur/">XOF → EUR</a>.</p>
   <h2>Frequently asked questions</h2>
@@ -204,7 +210,7 @@
 <script>window.PAGE_PRESET={"from":"KES","to":"EUR","amount":100};</script>
 
 <script>window.PAGE_PAIR=true;</script>
-<script>window.PAGE_PAIR_TABLES={"from":"KES","to":"EUR","baseAmounts":[100,500,1000,5000,10000,50000,100000,500000,1000000],"quoteAmounts":[1,10,100,1000],"buildFallback":{"rate":0.007103,"source":"open.er-api.com","date":"2026-12-14"}};</script>
+<script>window.PAGE_PAIR_TABLES={"from":"KES","to":"EUR","baseAmounts":[100,500,1000,5000,10000,50000,100000,500000,1000000],"quoteAmounts":[1,10,100,1000],"buildFallback":{"rate":0.007162,"source":"open.er-api.com","date":"2026-12-21"}};</script>
 <script src="/js/app.js" defer></script>
 <script src="/js/ads.js" defer></script>
 <aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">

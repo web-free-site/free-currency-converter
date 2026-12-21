@@ -19,6 +19,12 @@ const GTAG =
   GA_ID +
   "');</script>";
 
+const BRAND_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">`;
+
 function walk(dir, acc = []) {
   if (!fs.existsSync(dir)) return acc;
   for (const name of fs.readdirSync(dir)) {
@@ -72,6 +78,14 @@ function injectGtag(text) {
   return text;
 }
 
+function injectBrandLinks(text) {
+  if (text.includes('href="/logo.svg"') && text.includes("apple-touch-icon")) return text;
+  const lower = text.toLowerCase();
+  const idx = lower.lastIndexOf("</head>");
+  if (idx !== -1) return text.slice(0, idx) + BRAND_LINKS + "\n" + text.slice(idx);
+  return text;
+}
+
 const BODY_FRAGMENT = path.join(import.meta.dirname, "wf-more-tools.fragment.html");
 
 function injectBodyTail(text) {
@@ -85,7 +99,7 @@ function injectBodyTail(text) {
 }
 
 function inject(text) {
-  return injectBodyTail(injectGtag(injectLegal(text)));
+  return injectBodyTail(injectGtag(injectBrandLinks(injectLegal(text))));
 }
 
 function wranglerAssetDir() {

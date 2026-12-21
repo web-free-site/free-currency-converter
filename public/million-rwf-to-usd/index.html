@@ -18,7 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png","image":"https://free-currency-converter.web-free.site/logo-512.png","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Million RWF to USD — Convert 1 to 500 Million Rwandan Francs (FRW) to Dollars","description":"Convert 1 to 500 million Rwandan francs (RWF/FRW) to US dollars with build-time and live mid-market tables, transfer guidance for large amounts, and an RWF→USD converter—free, no signup.","url":"https://free-currency-converter.web-free.site/million-rwf-to-usd/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://free-currency-converter.web-free.site/"},{"@type":"ListItem","position":2,"name":"Million RWF to USD","item":"https://free-currency-converter.web-free.site/million-rwf-to-usd/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is 100 million RWF in US dollars?","acceptedAnswer":{"@type":"Answer","text":"At the mid-market reference rate shown in the converter and million-RWF table on this page, divide 100,000,000 francs by the implied RWF-per-USD level—or read the 100 million row directly. Banks and remittance firms may quote a lower net USD amount after spreads and fees."}},{"@type":"Question","name":"How much is 6 million Rwandan francs in dollars?","acceptedAnswer":{"@type":"Answer","text":"Six million francs equals 6,000,000 RWF. Use the 6 million row in the table below or type 6000000 in the converter with From set to RWF and To to USD. The figure updates when your browser loads or refreshes the public rate feed."}},{"@type":"Question","name":"Is FRW the same as RWF when converting to USD?","acceptedAnswer":{"@type":"Answer","text":"Yes. FRW, Frw, and RWF refer to the same Rwandan franc in everyday speech and on many mobile-money screens. The ISO 4217 code is RWF; searches for “frw to usd” or “rwanda currency to usd” map to the same conversion."}},{"@type":"Question","name":"What rate should I expect for a large RWF to USD transfer?","acceptedAnswer":{"@type":"Answer","text":"This page shows a mid-market-style reference from open.er-api.com (with Fawaz fallback). Commercial banks, forex bureaux, and international remittance corridors quote retail buy/sell rates with margins. For multi-million-franc deals, ask for an all-in USD figure and compare it to the mid-market table before you sign."}},{"@type":"Question","name":"How do I write one million Rwandan francs?","acceptedAnswer":{"@type":"Answer","text":"One million francs is written 1,000,000 RWF (or 1,000,000 FRW). In tables people often say “1 million RWF” instead of counting every zero. This page labels amounts in millions while the converter accepts the full integer."}},{"@type":"Question","name":"Do the million-franc table numbers update automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cells are filled at build time from a rate snapshot, then your browser replaces them with the same live mid-market factor the converter uses when rates load or when you tap refresh."}}]}</script>
@@ -33,7 +39,7 @@
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="/">Free Currency Converter</a>
+    <a class="site-title" href="/"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/fr/">Français</a>
       <a href="/how-to/">How-to</a>
@@ -69,7 +75,7 @@
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         <p class="brand-heading" id="appTitle">RWF → USD</p>
         <span id="appSub">Live rates · No API key</span>
@@ -151,14 +157,14 @@
   <p>Tables round US dollar equivalents to match the converter’s display rules (more decimals for small totals, fewer for very large dollar lines). Cumulative rounding on multi-million-franc rows can differ slightly from multiplying the rate by hand on a spreadsheet—always treat the converter result after a fresh rate fetch as the live check. For legal documents, use the rate your institution stamps on the value date.</p>
 
   <h2>Worked examples at the build-time snapshot rate</h2>
-  <p><strong>6 million RWF example.</strong> Six million francs is 6,000,000 RWF. At the snapshot mid-market rate of <strong>1 RWF = 0.000676 USD</strong> (open.er-api.com, 2026-12-14), that is about <strong>4,056 USD</strong> before any bank spread, wire fee, or mobile-money margin. Your provider’s quote can differ; treat this as a benchmark.</p>
+  <p><strong>6 million RWF example.</strong> Six million francs is 6,000,000 RWF. At the snapshot mid-market rate of <strong>1 RWF = 0.000676 USD</strong> (open.er-api.com, 2026-12-21), that is about <strong>4,056 USD</strong> before any bank spread, wire fee, or mobile-money margin. Your provider’s quote can differ; treat this as a benchmark.</p>
   <p><strong>100 million RWF example.</strong> One hundred million francs (100,000,000 RWF) converts to roughly <strong>67,600 USD</strong> at the same snapshot rate. Searches for “100 million rwf to usd” usually want this scale—use the 100 million row in the table or type the full integer in the converter. Rates move over time; refresh before you rely on a figure for a contract or transfer.</p>
   <p id="pairLiveExample" data-amount="6000000">Loading live example using the displayed RWF→USD rate…</p>
   <p>The live sentence above follows the same mid-market factor as the converter when your browser refreshes rates. Exchange rates change daily—reload this page or use the circular refresh control beside Convert before you rely on a figure.</p>
 
   
   <h2>Millions of RWF to USD — quick reference</h2>
-  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 RWF = 0.000676 USD (open.er-api.com, 2026-12-14). Tables below update from the same live rate as the converter.</p>
+  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 RWF = 0.000676 USD (open.er-api.com, 2026-12-21). Tables below update from the same live rate as the converter.</p>
   <h3>RWF (millions) → USD</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="Millions of RWF to USD">
@@ -166,7 +172,7 @@
       <tbody><tr><td>1 million RWF</td><td class="pair-table-val" data-pair-fwd="1000000">676 USD</td></tr><tr><td>2 million RWF</td><td class="pair-table-val" data-pair-fwd="2000000">1,352 USD</td></tr><tr><td>5 million RWF</td><td class="pair-table-val" data-pair-fwd="5000000">3,380 USD</td></tr><tr><td>6 million RWF</td><td class="pair-table-val" data-pair-fwd="6000000">4,056 USD</td></tr><tr><td>10 million RWF</td><td class="pair-table-val" data-pair-fwd="10000000">6,760 USD</td></tr><tr><td>20 million RWF</td><td class="pair-table-val" data-pair-fwd="20000000">13,520 USD</td></tr><tr><td>25 million RWF</td><td class="pair-table-val" data-pair-fwd="25000000">16,900 USD</td></tr><tr><td>50 million RWF</td><td class="pair-table-val" data-pair-fwd="50000000">33,800 USD</td></tr><tr><td>100 million RWF</td><td class="pair-table-val" data-pair-fwd="100000000">67,600 USD</td></tr><tr><td>200 million RWF</td><td class="pair-table-val" data-pair-fwd="200000000">135,200 USD</td></tr><tr><td>500 million RWF</td><td class="pair-table-val" data-pair-fwd="500000000">338,000 USD</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">US dollar equivalents use the 2026-12-14 open.er-api.com mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
+  <p class="pair-rate-meta">US dollar equivalents use the 2026-12-21 open.er-api.com mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
   <h3>USD → RWF (millions)</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="US dollars to millions of RWF">
@@ -228,7 +234,7 @@
 <script>window.PAGE_PRESET={"from":"RWF","to":"USD","amount":6000000};</script>
 
 <script>window.PAGE_PAIR=true;</script>
-<script>window.PAGE_PAIR_TABLES={"from":"RWF","to":"USD","baseAmounts":[1000000,2000000,5000000,6000000,10000000,20000000,25000000,50000000,100000000,200000000,500000000],"quoteAmounts":[1000,10000,100000,1000000],"buildFallback":{"rate":0.000676,"source":"open.er-api.com","date":"2026-12-14"},"revRwfAsMillions":true};</script>
+<script>window.PAGE_PAIR_TABLES={"from":"RWF","to":"USD","baseAmounts":[1000000,2000000,5000000,6000000,10000000,20000000,25000000,50000000,100000000,200000000,500000000],"quoteAmounts":[1000,10000,100000,1000000],"buildFallback":{"rate":0.000676,"source":"open.er-api.com","date":"2026-12-21"},"revRwfAsMillions":true};</script>
 <script src="/js/app.js" defer></script>
 <script src="/js/ads.js" defer></script>
 <aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">

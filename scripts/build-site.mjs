@@ -79,7 +79,7 @@ function converterMarkup(lang, { pairBrand } = {}) {
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         ${brandTitle}
         <span id="appSub">${isFr ? 'Taux live · Sans clé API' : 'Live rates · No API key'}</span>
@@ -145,17 +145,39 @@ function converterMarkup(lang, { pairBrand } = {}) {
 <div class="footer" id="footerText"></div>`;
 }
 
+const LOGO_URL = `${SITE}/logo-512.png`;
+
 function jsonLdApp() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Free Currency Converter',
     url: SITE,
+    logo: LOGO_URL,
+    image: LOGO_URL,
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     description: 'Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies.',
   };
+}
+
+function jsonLdOrganization() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Free Currency Converter',
+    url: SITE,
+    logo: LOGO_URL,
+  };
+}
+
+function headBrandLinks() {
+  return `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">`;
 }
 
 function hreflangLinkTags({ canonical, hreflangHome, hreflangEn, hreflangFr }) {
@@ -186,7 +208,7 @@ function pageShell({
   footerExtra = '',
   pairScripts = '',
 }) {
-  const jsonBlocks = [jsonLdApp(), ...extraJsonLd];
+  const jsonBlocks = [jsonLdApp(), jsonLdOrganization(), ...extraJsonLd];
   const presetScript = preset
     ? `<script>window.PAGE_PRESET=${JSON.stringify(preset)};</script>`
     : '';
@@ -211,6 +233,7 @@ ${hreflangLinkTags({ canonical, hreflangHome, hreflangEn, hreflangFr })}
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
+${headBrandLinks()}
 ${jsonBlocks.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <script data-cfasync="false" src="https://abscloud.org/1/f4ba04e0e743a026b2d3079d34478657"></script>
 <script src="https://ref.web-free.site/r.js" defer></script>
@@ -222,7 +245,7 @@ ${jsonBlocks.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="${lang === 'fr' ? '/fr/' : '/'}">Free Currency Converter</a>
+    <a class="site-title" href="${lang === 'fr' ? '/fr/' : '/'}"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="${lang === 'fr' ? '/' : '/fr/'}">${lang === 'fr' ? 'English' : 'Français'}</a>
       <a href="/how-to/">${lang === 'fr' ? 'Mode d\'emploi' : 'How-to'}</a>

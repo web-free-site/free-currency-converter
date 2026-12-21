@@ -19,7 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png","image":"https://free-currency-converter.web-free.site/logo-512.png","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does this currency converter get its exchange rates?","acceptedAnswer":{"@type":"Answer","text":"With Open ER API selected (the default), your browser requests the latest table from open.er-api.com/v6. If that request fails, the tool automatically tries Fawaz Ahmed’s currency-api on jsDelivr, then pages.dev. You can also choose Fawaz API or Frankfurter manually in the Data Source tabs."}},{"@type":"Question","name":"How often do the rates update on the homepage?","acceptedAnswer":{"@type":"Answer","text":"Each time you load the page, change the “From” currency, switch data sources, or click the refresh control, the converter fetches a new rate table and caches it in your browser session until you refresh again. The status bar shows the source name and the time of the last successful fetch."}},{"@type":"Question","name":"Do I need an account or API key to convert currencies?","acceptedAnswer":{"@type":"Answer","text":"No. The converter runs entirely in your web browser. You do not sign up, log in, or paste an API key. Enter an amount, pick currencies, and convert—amounts you type are not stored on our servers for the conversion itself."}},{"@type":"Question","name":"Can I use these rates for bank transfers or official accounting?","acceptedAnswer":{"@type":"Answer","text":"No. Rates are indicative mid-market style figures from free public feeds. Banks, mobile-money agents, and card processors apply their own spreads, fees, and cut-off times, so always confirm the final amount with your provider before sending money."}},{"@type":"Question","name":"Which African and world currencies are supported?","acceptedAnswer":{"@type":"Answer","text":"The dropdown lists more than 140 ISO codes, including Rwandan franc (RWF), Congolese franc (CDF), West and Central African CFA (XOF/XAF), Kenyan shilling (KES), Ugandan shilling (UGX), Tanzanian shilling (TZS), plus majors such as USD, EUR, GBP, and many others across Africa, Asia, Europe, and the Americas."}}]}</script>
 <script data-cfasync="false" src="https://abscloud.org/1/f4ba04e0e743a026b2d3079d34478657"></script>
 <script src="https://ref.web-free.site/r.js" defer></script>
@@ -32,7 +38,7 @@
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="/">Free Currency Converter</a>
+    <a class="site-title" href="/"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/fr/">Français</a>
       <a href="/how-to/">How-to</a>
@@ -68,7 +74,7 @@
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         <h1 id="appTitle">Free Currency Converter — Live African &amp; World Exchange Rates</h1>
         <span id="appSub">Live rates · No API key</span>

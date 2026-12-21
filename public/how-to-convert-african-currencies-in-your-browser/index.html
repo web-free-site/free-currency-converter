@@ -22,6 +22,8 @@
   .wf-guide-header,.wf-guide-main{max-width:46rem;margin:0 auto;padding:1rem 1.15rem}
   .wf-guide-header{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:baseline;border-bottom:1px solid #e3e3e3}
   .wf-guide-header a{color:inherit;text-decoration:none;font-weight:700}
+  .wf-guide-brand{display:inline-flex;align-items:center;gap:.45rem}
+  .wf-guide-brand img{width:28px;height:28px;border-radius:6px;flex-shrink:0}
   .wf-guide-header nav a{font-weight:500;text-decoration:underline;margin-right:.8rem}
   .wf-guide-main h1{margin:.4rem 0 1rem;font-size:1.85rem;line-height:1.25}
   .wf-guide-main h2{margin:1.6rem 0 .5rem;font-size:1.2rem}
@@ -41,10 +43,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://free-currency-converter.web-free.site/og.png">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-8DG5MK8YPM"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-8DG5MK8YPM');</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
 </head>
 <body class="wf-guide">
   <header class="wf-guide-header">
-    <a href="/">Free Currency Converter</a>
+    <a href="/" class="wf-guide-brand"><img src="/logo.svg" alt="" width="28" height="28" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav aria-label="Page">
       <a href="/">Open the tool</a>
       <a href="https://web-free.site/">All free tools</a>

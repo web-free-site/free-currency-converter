@@ -18,7 +18,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0d0d14">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png","image":"https://free-currency-converter.web-free.site/logo-512.png","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online currency converter with live rates for RWF, CDF, XOF, XAF, KES, UGX, TZS, USD, EUR and 140+ currencies."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Free Currency Converter","url":"https://free-currency-converter.web-free.site","logo":"https://free-currency-converter.web-free.site/logo-512.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Million XOF to USD — Convert 1 to 500 Million CFA Francs (BCEAO) to Dollars","description":"Convert 1 to 500 million West African CFA francs (XOF/FCFA, BCEAO) to US dollars with build-time and live mid-market tables, euro-peg context, transfer guidance, and an XOF→USD converter—free, no signup.","url":"https://free-currency-converter.web-free.site/million-xof-to-usd/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://free-currency-converter.web-free.site/"},{"@type":"ListItem","position":2,"name":"Million XOF to USD","item":"https://free-currency-converter.web-free.site/million-xof-to-usd/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is 1 million CFA francs in US dollars?","acceptedAnswer":{"@type":"Answer","text":"One million West African CFA francs equals 1,000,000 XOF. At the mid-market reference rate in the converter and tables on this page, divide by the implied XOF-per-USD level—or read the 1 million row directly. Banks, forex desks, and remittance corridors may quote fewer dollars after spreads and fees."}},{"@type":"Question","name":"How much is 5 million XOF in USD?","acceptedAnswer":{"@type":"Answer","text":"Five million francs is 5,000,000 XOF. Use the 5 million row in the table below or type 5000000 in the converter with From set to XOF and To to USD. The figure updates when your browser loads or refreshes the public rate feed."}},{"@type":"Question","name":"Is XOF the same as the West African CFA franc (FCFA)?","acceptedAnswer":{"@type":"Answer","text":"Yes. XOF is the ISO 4217 code for the West African CFA franc issued by BCEAO (Banque Centrale des États de l’Afrique de l’Ouest). People say “CFA”, “FCFA”, or “franc CFA” in contracts and on Orange Money or Wave screens—the unit is the same for conversion to USD."}},{"@type":"Question","name":"Why does the XOF to USD rate change when the euro moves?","acceptedAnswer":{"@type":"Answer","text":"XOF is pegged to the euro at exactly 655.957 XOF per 1 EUR. There is no separate daily XOF fixing against the dollar: the XOF→USD cross-rate is derived from that euro peg and the live EUR/USD market. When the dollar strengthens against the euro, each XOF buys slightly fewer USD, and vice versa."}},{"@type":"Question","name":"Can I spend West African XOF in Central African XAF countries?","acceptedAnswer":{"@type":"Answer","text":"No. XOF (BCEAO, West Africa) and XAF (BEAC, Central Africa) have the same face value per franc—1 XOF equals 1 XAF in theory—but they are separate currencies with different banknotes and clearing systems. For dollar conversion of Central African CFA, use the XAF to USD pair page on this site."}},{"@type":"Question","name":"Do the million-XOF table numbers update automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cells are filled at build time from a rate snapshot, then your browser replaces them with the same live mid-market factor the converter uses when rates load or when you tap refresh."}}]}</script>
@@ -33,7 +39,7 @@
 <body class="has-sidebar">
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-title" href="/">Free Currency Converter</a>
+    <a class="site-title" href="/"><img class="site-logo" src="/logo.svg" alt="" width="32" height="32" decoding="async" aria-hidden="true"><span>Free Currency Converter</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/fr/">Français</a>
       <a href="/how-to/">How-to</a>
@@ -69,7 +75,7 @@
 <div class="card">
   <div class="card-header">
     <div class="brand">
-      <div class="brand-icon">💱</div>
+      <img class="brand-icon" src="/logo.svg" alt="" width="34" height="34" decoding="async" aria-hidden="true">
       <div class="brand-text">
         <p class="brand-heading" id="appTitle">XOF → USD</p>
         <span id="appSub">Live rates · No API key</span>
@@ -157,36 +163,36 @@
   <p>For <strong>multi-million-franc</strong> deals—vehicle imports, supplier prepayments, school fee bundles—ask for an <em>all-in</em> dollar or franc total on the value date. If the gap versus the table exceeds a few percent, negotiate or compare corridors (SWIFT, regional bank partners, diaspora remittance brands) before you commit. The worked spread illustration below shows how a modest percentage margin changes the dollar side on one million francs.</p>
 
   <h2>Worked examples at the build-time snapshot rate</h2>
-  <p><strong>3.5 million XOF car example.</strong> A used import listed at <strong>3,500,000 XOF</strong> in Dakar or Abidjan is 3.5 million francs on the sticker. At the snapshot mid-market rate of <strong>1 XOF = 0.001645 USD</strong> (open.er-api.com, 2026-12-14), that list price is about <strong>5,757.5 USD</strong> before registration, customs, or dealer financing fees priced separately in francs.</p>
-  <p><strong>250,000 XOF monthly salary example.</strong> Net pay of <strong>250,000 XOF</strong> per month is a common band for mid-level roles in franc-zone capitals. At the same snapshot rate, one month’s pay converts to roughly <strong>411.25 USD</strong> at the mid-market reference—useful when you report income to a USD lender or compare with a remote contract quoted in dollars. Multiply by twelve for a crude annual USD equivalent, then adjust for bonuses and taxes your employer handles outside this tool.</p>
-  <p><strong>50 million XOF land plot example.</strong> Peri-urban plots and residential lots are often quoted at <strong>50,000,000 XOF</strong> (50 million) or more. At the snapshot rate, 50 million francs is about <strong>82,250 USD</strong>. Notary fees, survey costs, and mobile-money limits on a single transaction may apply on top; treat the USD line as a planning figure, not a legal settlement amount.</p>
-  <p><strong>Bank spread illustration on 1 million XOF.</strong> Suppose the mid-market table shows <strong>1,000,000 XOF ≈ 1,645 USD</strong>. A bank might sell you dollars at a <strong>3%</strong> weaker effective rate plus a flat wire fee. On francs alone, 3% margin would shrink the dollar side to about <strong>1,595.65 USD</strong> before fees—always ask for an all-in quote and compare to the live converter on this page.</p>
+  <p><strong>3.5 million XOF car example.</strong> A used import listed at <strong>3,500,000 XOF</strong> in Dakar or Abidjan is 3.5 million francs on the sticker. At the snapshot mid-market rate of <strong>1 XOF = 0.001629 USD</strong> (open.er-api.com, 2026-12-21), that list price is about <strong>5,701.5 USD</strong> before registration, customs, or dealer financing fees priced separately in francs.</p>
+  <p><strong>250,000 XOF monthly salary example.</strong> Net pay of <strong>250,000 XOF</strong> per month is a common band for mid-level roles in franc-zone capitals. At the same snapshot rate, one month’s pay converts to roughly <strong>407.25 USD</strong> at the mid-market reference—useful when you report income to a USD lender or compare with a remote contract quoted in dollars. Multiply by twelve for a crude annual USD equivalent, then adjust for bonuses and taxes your employer handles outside this tool.</p>
+  <p><strong>50 million XOF land plot example.</strong> Peri-urban plots and residential lots are often quoted at <strong>50,000,000 XOF</strong> (50 million) or more. At the snapshot rate, 50 million francs is about <strong>81,450 USD</strong>. Notary fees, survey costs, and mobile-money limits on a single transaction may apply on top; treat the USD line as a planning figure, not a legal settlement amount.</p>
+  <p><strong>Bank spread illustration on 1 million XOF.</strong> Suppose the mid-market table shows <strong>1,000,000 XOF ≈ 1,629 USD</strong>. A bank might sell you dollars at a <strong>3%</strong> weaker effective rate plus a flat wire fee. On francs alone, 3% margin would shrink the dollar side to about <strong>1,580.13 USD</strong> before fees—always ask for an all-in quote and compare to the live converter on this page.</p>
   <p id="pairLiveExample" data-amount="5000000">Loading live example using the displayed XOF→USD rate…</p>
   <p>The live sentence above follows the same mid-market factor as the converter when your browser refreshes rates. Exchange rates change with EUR/USD—reload this page or use the circular refresh control beside Convert before you rely on a figure for a contract or transfer.</p>
 
   
   <h2>Millions of XOF to USD — quick reference</h2>
-  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 XOF = 0.001645 USD (open.er-api.com, 2026-12-14). Tables below update from the same live rate as the converter.</p>
+  <p class="pair-rate-meta" id="pairRateMeta">Build-time snapshot: 1 XOF = 0.001629 USD (open.er-api.com, 2026-12-21). Tables below update from the same live rate as the converter.</p>
   <h3>Common sub-million amounts (XOF → USD)</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="Sub-million XOF to USD">
       <thead><tr><th>West African CFA francs</th><th>≈ US dollars</th></tr></thead>
-      <tbody><tr><td>100,000 XOF</td><td class="pair-table-val" data-pair-fwd="100000">164.5 USD</td></tr><tr><td>250,000 XOF</td><td class="pair-table-val" data-pair-fwd="250000">411.25 USD</td></tr><tr><td>500,000 XOF</td><td class="pair-table-val" data-pair-fwd="500000">822.5 USD</td></tr></tbody>
+      <tbody><tr><td>100,000 XOF</td><td class="pair-table-val" data-pair-fwd="100000">162.9 USD</td></tr><tr><td>250,000 XOF</td><td class="pair-table-val" data-pair-fwd="250000">407.25 USD</td></tr><tr><td>500,000 XOF</td><td class="pair-table-val" data-pair-fwd="500000">814.5 USD</td></tr></tbody>
     </table>
   </div>
   <h3>XOF (millions) → USD</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="Millions of XOF to USD">
       <thead><tr><th>West African CFA francs</th><th>≈ US dollars</th></tr></thead>
-      <tbody><tr><td>1 million XOF</td><td class="pair-table-val" data-pair-fwd="1000000">1,645 USD</td></tr><tr><td>2 million XOF</td><td class="pair-table-val" data-pair-fwd="2000000">3,290 USD</td></tr><tr><td>5 million XOF</td><td class="pair-table-val" data-pair-fwd="5000000">8,225 USD</td></tr><tr><td>10 million XOF</td><td class="pair-table-val" data-pair-fwd="10000000">16,450 USD</td></tr><tr><td>20 million XOF</td><td class="pair-table-val" data-pair-fwd="20000000">32,900 USD</td></tr><tr><td>50 million XOF</td><td class="pair-table-val" data-pair-fwd="50000000">82,250 USD</td></tr><tr><td>100 million XOF</td><td class="pair-table-val" data-pair-fwd="100000000">164,500 USD</td></tr><tr><td>200 million XOF</td><td class="pair-table-val" data-pair-fwd="200000000">329,000 USD</td></tr><tr><td>500 million XOF</td><td class="pair-table-val" data-pair-fwd="500000000">822,500 USD</td></tr></tbody>
+      <tbody><tr><td>1 million XOF</td><td class="pair-table-val" data-pair-fwd="1000000">1,629 USD</td></tr><tr><td>2 million XOF</td><td class="pair-table-val" data-pair-fwd="2000000">3,258 USD</td></tr><tr><td>5 million XOF</td><td class="pair-table-val" data-pair-fwd="5000000">8,145 USD</td></tr><tr><td>10 million XOF</td><td class="pair-table-val" data-pair-fwd="10000000">16,290 USD</td></tr><tr><td>20 million XOF</td><td class="pair-table-val" data-pair-fwd="20000000">32,580 USD</td></tr><tr><td>50 million XOF</td><td class="pair-table-val" data-pair-fwd="50000000">81,450 USD</td></tr><tr><td>100 million XOF</td><td class="pair-table-val" data-pair-fwd="100000000">162,900 USD</td></tr><tr><td>200 million XOF</td><td class="pair-table-val" data-pair-fwd="200000000">325,800 USD</td></tr><tr><td>500 million XOF</td><td class="pair-table-val" data-pair-fwd="500000000">814,500 USD</td></tr></tbody>
     </table>
   </div>
-  <p class="pair-rate-meta">US dollar equivalents use the 2026-12-14 open.er-api.com mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
+  <p class="pair-rate-meta">US dollar equivalents use the 2026-12-21 open.er-api.com mid-market snapshot for whole-million franc amounts; your browser refreshes them with the converter.</p>
   <h3>USD → XOF (millions)</h3>
   <div class="pair-table-wrap">
     <table class="pair-table" aria-label="US dollars to millions of XOF">
       <thead><tr><th>US dollars</th><th>≈ West African CFA francs</th></tr></thead>
-      <tbody><tr><td>1,000 USD</td><td class="pair-table-val" data-pair-rev="1000">0.61 million XOF</td></tr><tr><td>10,000 USD</td><td class="pair-table-val" data-pair-rev="10000">6.08 million XOF</td></tr><tr><td>100,000 USD</td><td class="pair-table-val" data-pair-rev="100000">60.79 million XOF</td></tr><tr><td>1,000,000 USD</td><td class="pair-table-val" data-pair-rev="1000000">607.9 million XOF</td></tr></tbody>
+      <tbody><tr><td>1,000 USD</td><td class="pair-table-val" data-pair-rev="1000">0.61 million XOF</td></tr><tr><td>10,000 USD</td><td class="pair-table-val" data-pair-rev="10000">6.14 million XOF</td></tr><tr><td>100,000 USD</td><td class="pair-table-val" data-pair-rev="100000">61.39 million XOF</td></tr><tr><td>1,000,000 USD</td><td class="pair-table-val" data-pair-rev="1000000">613.87 million XOF</td></tr></tbody>
     </table>
   </div>
   <p class="pair-rate-meta">Reverse rows express franc totals in millions of XOF for easier reading on large-dollar amounts.</p>
@@ -246,7 +252,7 @@
 <script>window.PAGE_PRESET={"from":"XOF","to":"USD","amount":5000000};</script>
 
 <script>window.PAGE_PAIR=true;</script>
-<script>window.PAGE_PAIR_TABLES={"from":"XOF","to":"USD","baseAmounts":[100000,250000,500000,1000000,2000000,5000000,10000000,20000000,50000000,100000000,200000000,500000000],"quoteAmounts":[1000,10000,100000,1000000],"buildFallback":{"rate":0.001645,"source":"open.er-api.com","date":"2026-12-14"},"revXofAsMillions":true};</script>
+<script>window.PAGE_PAIR_TABLES={"from":"XOF","to":"USD","baseAmounts":[100000,250000,500000,1000000,2000000,5000000,10000000,20000000,50000000,100000000,200000000,500000000],"quoteAmounts":[1000,10000,100000,1000000],"buildFallback":{"rate":0.001629,"source":"open.er-api.com","date":"2026-12-21"},"revXofAsMillions":true};</script>
 <script src="/js/app.js" defer></script>
 <script src="/js/ads.js" defer></script>
 <aside id="wf-more-tools" class="wf-more-tools" aria-labelledby="wf-mt-title">

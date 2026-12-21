@@ -3,7 +3,9 @@
 .site-nav{display:flex;flex-wrap:wrap;gap:0.5rem 0.85rem;font-size:0.78rem}
 .site-nav a{color:var(--muted2);text-decoration:none}
 .site-nav a:hover{color:var(--teal)}
-.site-title{font-family:var(--syne);font-size:0.95rem;font-weight:700;color:var(--text)}
+.site-title{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--syne);font-size:0.95rem;font-weight:700;color:var(--text);text-decoration:none}
+.site-title:hover{color:var(--teal)}
+.site-logo{width:32px;height:32px;flex-shrink:0;border-radius:8px;display:block}
 .page-layout{width:100%;max-width:900px;display:grid;grid-template-columns:1fr;gap:1rem;align-items:start}
 @media(min-width:900px){.page-layout{grid-template-columns:minmax(0,1fr) 170px}}
 .converter-wrap{width:100%;max-width:520px;margin:0 auto}
